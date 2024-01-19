@@ -1,0 +1,96 @@
+\def\documentclassname{ctexart}
+\documentclass[a4paper,12pt]{\documentclassname}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{ifthen}
+\usepackage{marginnote}
+\usepackage{mathrsfs}
+\usepackage{syntonly}
+\usepackage{textcomp}
+\usepackage{ulem}
+\usepackage{verbatim}
+%\syntaxonly
+%\geometry{a5paper}
+\hyphenation{}
+\normalem
+\hypersetup{
+    colorlinks,
+    linkcolor=blue,
+    filecolor=pink,
+    urlcolor=cyan,
+    citecolor=red,
+}
+\def\b{\boldsymbol}
+\def\d{\mathrm{d}}
+\def\p{\partial}
+\def\ph{\phantom}
+\def\t{\text}
+\def\ti{\tilde}
+\def\v{\vec}
+\def\La{\Leftarrow}
+\def\Ra{\Rightarrow}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\atanxy}{atan2}
+\DeclareMathOperator{\Arg}{Arg}
+\theoremstyle{definition}
+\ifthenelse{\equal{\documentclassname}{article}}{
+    \newtheorem{definition}{Definition}
+    \newtheorem{theorem}{Theorem}
+}{}
+\ifthenelse{\equal{\documentclassname}{ctexart}}{
+    \newtheorem{definition}{定义}
+    \newtheorem{theorem}{定理}
+}{}
+\title{}
+\author{}
+\date{}
+\begin{document}
+    \section{$\xi$和$\Omega$同$G$的关系}
+    Phys. Lett. B 848 (2024) 138350 式(66),
+    \begin{equation}
+        H(\zeta)=\frac{1+\Xi_d/4\xi^2}{1+\Xi_s/4\xi^2}\sqrt{\frac{G_d}{G_s}}e^{-i(\int\Xi\,d\zeta)/2\xi}H(0)
+    \end{equation}
+    \begin{equation}
+        H(\zeta)=\sqrt{\frac{G_d}{G_s}}[1+(\Xi_d-\Xi_s)/4\xi^2]e^{-i(\int\Xi\,d\zeta)/2\xi}H(0)
+    \end{equation}
+    令$G=G(z)$, 则$\xi=\omega$,
+    \begin{equation}
+        H(z)=\sqrt{\frac{G_d}{G_s}}[1+(\Xi_d-\Xi_s)/4\omega^2]e^{-i(\int\Xi\,dz)/2\omega}H(0)
+    \end{equation}
+    令$\gamma=\sqrt{\frac{G_d}{G_s}}$, $\xi=(\Xi_d-\Xi_s)/4(2\pi)^2$, $\Omega=-(\int\Xi\,dz)/2(2\pi)$, ($\Xi$和$G$的关系比较复杂, 见(44), (69))
+    \begin{equation}
+        H_d=\gamma(1+\xi f^{-2})e^{i\Omega f^{-1}}H_s
+    \end{equation}
+    $\gamma$和$D_L$简并, 不要了,
+    \begin{equation}
+        H_d=(1+\xi f^{-2})e^{i\Omega f^{-1}}H_s
+    \end{equation}
+    若$h(z,t)=H(z;f)e^{-i2\pi ft}$满足paper中微分方程, 则
+    \begin{equation}
+        H(z;f)=(1+\xi(z) f^{-2})e^{i\Omega(z) f^{-1}}H(0;f)
+    \end{equation}
+    任意$h(z,t)=\int \tilde{h}(z;f)e^{-i2\pi ft}\,df$, 可令
+    \begin{equation}
+        \tilde{h}(z;f)=(1+\xi(z) f^{-2})e^{i\Omega(z) f^{-1}}\tilde{h}(0;f) \label{final}
+    \end{equation}
+    则$\tilde{h}(z;f)e^{-i2\pi ft}$满足paper中微分方程, 又因为paper中微分方程是线性的, 所以$h(z,t)$满足paper中微分方程, 所以\eqref{final}是varying G的频域waveform.
+    \section{图}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{result.png}
+        \caption{结果}
+        \label{result}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\textwidth]{comparison.png}
+        \caption{结果比较}
+        \label{comparison}
+    \end{figure}
+\end{document}

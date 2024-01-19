@@ -1,0 +1,92 @@
+\def\documentclassname{ctexart}
+\documentclass[a4paper,12pt]{\documentclassname}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{color}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{ifthen}
+\usepackage{marginnote}
+\usepackage{mathrsfs}
+\usepackage{syntonly}
+\usepackage{textcomp}
+\usepackage{ulem}
+\usepackage{verbatim}
+%\syntaxonly
+%\geometry{a5paper}
+\hyphenation{}
+\normalem
+\hypersetup{
+    colorlinks,
+    linkcolor=blue,
+    filecolor=pink,
+    urlcolor=cyan,
+    citecolor=red,
+}
+\def\b{\boldsymbol}
+\def\d{\mathrm{d}}
+\def\p{\partial}
+\def\ph{\phantom}
+\def\t{\text}
+\def\ti{\tilde}
+\def\v{\vec}
+\def\La{\Leftarrow}
+\def\Ra{\Rightarrow}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\atanxy}{atan2}
+\DeclareMathOperator{\Arg}{Arg}
+\theoremstyle{definition}
+\ifthenelse{\equal{\documentclassname}{article}}{
+    \newtheorem{definition}{Definition}
+    \newtheorem{theorem}{Theorem}
+}{}
+\ifthenelse{\equal{\documentclassname}{ctexart}}{
+    \newtheorem{definition}{定义}
+    \newtheorem{theorem}{定理}
+}{}
+\title{}
+\author{}
+\date{}
+\begin{document}
+    \section{无量纲化波形}
+
+    无量纲化后, 波形
+    \begin{equation}
+        \tilde{h}=\gamma[1+\xi(Mf)^{-2}]e^{i\Omega(Mf)^{-1}}\tilde{h}_0
+    \end{equation}
+    \begin{equation}
+        \tilde{h}=e^{i\Omega(Mf)^{-1}}\tilde{h}_0
+    \end{equation}
+    令$\Omega$先验$\text{Uniform}(-1,+1)$.
+
+    \section{同LIGO关系}
+
+    据 https://arxiv.org/pdf/2112.06861v1.pdf 18 页 式 4
+
+    \begin{equation}
+        \varphi_{\text{PN}}(f) = 2\pi f t_{\text{c}} - \varphi_{\text{c}} - \frac{\pi}{4} + \frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} [\varphi_{i} + \varphi_{il} \log(\pi \tilde{f})](\pi \tilde{f})^{i/3}
+    \end{equation}
+
+    $ \tilde{f} = GM(1+z)f/c^3 $ 和我们一样无量纲.
+
+    \begin{align}
+        e^{i\varphi_{\text{PN}}} 
+        &= e^{2\pi f t_{\text{c}} - \varphi_{\text{c}} - \frac{\pi}{4}} 
+        e^{\frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} \varphi_{i}(\pi \tilde{f})^{i/3}} 
+        e^{\frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} \varphi_{il} \log(\pi \tilde{f}) (\pi \tilde{f})^{i/3}} \\
+        &= e^{2\pi f t_{\text{c}} - \varphi_{\text{c}} - \frac{\pi}{4}} 
+        e^{\frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} \varphi_{i}(\pi \tilde{f})^{i/3}} 
+        (\pi \tilde{f})^{\frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} \varphi_{il} (\pi \tilde{f})^{i/3}}
+    \end{align}
+    所以, 新参数$\xi$无法对应,
+    \begin{align}
+        e^{i\Omega(M\tilde{f})^{-1}} \leftrightarrow e^{\frac{3}{128\eta} (\pi \tilde{f})^{-5/3}  \varphi_{2}(\pi \tilde{f})^{2/3}} \\
+        \leftrightarrow e^{\frac{3}{128\eta} \varphi_{2} (\pi \tilde{f})^{-1} } \\
+    \end{align}
+    所以 $ \frac{\Omega}{M} \leftrightarrow \frac{3}{128\eta}\frac{\varphi_{2}}{\pi}$, $\Omega \leftrightarrow \frac{3M}{128\eta}\frac{\varphi_{2}}{\pi}$, $ \varphi_{2} \leftrightarrow \frac{128\eta}{3M}\pi\Omega$
+
+    data URL: https://dcc-lho.ligo.org/public/0180/P2100456/001/par.tar.gz, 
+\end{document}

@@ -1,0 +1,98 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{mathrsfs}
+\usepackage{syntonly}
+\usepackage{textcomp}
+\usepackage{ulem}
+%\syntaxonly
+\hyphenation{}
+\normalem
+\hypersetup{
+    colorlinks,
+    linkcolor=blue,
+    filecolor=pink,
+    urlcolor=cyan,
+    citecolor=red,
+}
+\def\b{\boldsymbol}
+\def\d{\mathrm{d}}
+\def\p{\partial}
+\def\ph{\phantom}
+\def\t{\text}
+\def\ti{\tilde}
+\def\v{\vec}
+\def\La{\Leftarrow}
+\def\Ra{\Rightarrow}
+\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
+\title{}
+\author{}
+\date{}
+\begin{document}
+
+    \section{Methods}
+
+    In a previous paper (\cite{our_work}), we studied the effect of gravitational constant variation on the propagation of gravitational waves. The result shows that if gravitational constant has a space variation, $G=G(r)$, the gravitational wave in a certain angular frequency $h(r,t)=H(r)e^{-i\omega t}=H(r)e^{-i2\pi ft}$ will approximately satisfy
+    \begin{equation}
+        H(r) = \sqrt{\frac{G(r)}{G(0)}} \left[1+\frac{\Xi(r)-\Xi(0)}{4\omega^2}\right] e^{-i\frac{\int_0^r\Xi(r')\,dr'}{2\omega}} H(0),
+    \end{equation}
+    where $\Xi$ can be expressed by $G$ and $\frac{dG}{dr}$ (see \cite{our_work}). we define three new parameters $\gamma=\sqrt{\frac{G(r)}{G(0)}}$, $\xi=\frac{\Xi(r)-\Xi(0)}{4(2\pi)^2}$ and $\Omega=-\frac{\int_0^r\Xi(r')\,dr'}{2(2\pi)}$, then
+    \begin{equation}
+        H(r) = \gamma (1+\xi f^{-2}) e^{i\Omega f^{-1}} H(0).\label{H_r}
+    \end{equation}
+    In \cite{our_work}, we found that for any general gravitational wave $h(r,t)=\int\tilde{h}(r;f)e^{-i2\pi ft}\,df$, it satisfies a linear differential equation. If for any $f$, 
+    \begin{equation}
+        \tilde{h}(r;f) = \gamma (1+\xi f^{-2}) e^{i\Omega f^{-1}} \tilde{h}(0;f),\label{tilde_h_r_f}
+    \end{equation}
+    then $\tilde{h}(r;f)e^{-i2\pi ft}$ will satisfy that differential equation, and their linear combination $h(r,t)$ will also satisfy that differential equation. Therefore $H(r)$ in \eqref{H_r} is actually equivalent to $\tilde{h}(r;f)$, and \eqref{tilde_h_r_f} gives us the modification of waveform (from $\tilde{h}(0;f)$ to $\tilde{h}(r;f)$) due to the space variation of gravitational constant.
+
+    /*some reasons*/ In this paper we focus on $\Omega$. We fix $\gamma=1$ and $\xi=0$, then \eqref{tilde_h_r_f} is simplified to
+    \begin{equation}
+        \tilde{h}(r;f) = e^{i\Omega f^{-1}} \tilde{h}(0;f).
+    \end{equation}
+    For binary sources, we define dimensionless parameters $\tilde{\Omega}=G_0M(1+z)\Omega/c^3$ and $\tilde{f}=G_0M(1+z)f/c^3$, where $M$ is the total mass of binary, then
+    \begin{equation}
+        \tilde{h}(r;f) = e^{i\tilde{\Omega}\tilde{f}^{-1}} \tilde{h}(0;f).\label{tilde_Omega}
+    \end{equation}
+    We find that $\tilde{\Omega}$ can be related to parameter $\delta\hat{\varphi}_{2}$ defined in tests of general relativity with GWTC-3 performed by LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration (\cite{LIGO_Virgo_KAGRA_work}). In these tests, the researchers used a waveform with a inspiral phasing
+    \begin{equation}
+        \varphi_{\text{PN}}(f) = 2\pi f t_{\text{c}} - \varphi_{\text{c}} - \frac{\pi}{4} + \frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} [\varphi_{i} + \varphi_{il} \log(\pi \tilde{f})](\pi \tilde{f})^{i/3}.
+    \end{equation}
+    They introduced a group of parametric deviations to this inspiral phasing. For $\varphi_{2}$, they introduced a deviation $\varphi_{2} \to \varphi_{2}(1+\delta\hat{\varphi}_{2})$. This deviation will induce a deviation $\varphi_{\text{PN}} \to \varphi_{\text{PN}}+\delta{\varphi_{\text{PN}}}_{\varphi_{2}}$, where
+    \begin{equation}
+        \delta{\varphi_{\text{PN}}}_{\varphi_{2}}(f) = \frac{3}{128\eta} \varphi_{2}\delta\hat{\varphi}_{2} (\pi \tilde{f})^{-1}.\label{delta_hat_varphi_2}
+    \end{equation}
+    We combine \eqref{tilde_Omega} and \eqref{delta_hat_varphi_2} (specifically, $\tilde{\Omega}\tilde{f}^{-1}$ and $\delta{\varphi_{\text{PN}}}_{\varphi_{2}}$), and then we maintain the relation between $\tilde{\Omega}$ and $\delta\hat{\varphi}_{2}$ as
+    \begin{equation}
+        \delta\hat{\varphi}_{2} = \frac{128\pi\eta\tilde{\Omega}}{3\varphi_{2}},
+    \end{equation}
+    where $\varphi_{2} = \frac{20}{9}(\frac{743}{366}+\frac{11}{4}\eta)$ and $\eta$ is the symmetric mass ratio of binary \cite{PhysRevD.80.084043}.
+
+    \section{Results}
+
+    In this paper we combined modified waveform \eqref{tilde_Omega} with GWTC-3 
+    GW200129\_{}065458 data, and calculated the posterior of new parameter $\tilde{\Omega}$. The modification was based on IMRPhenomXPHM, and the prior of $\tilde{\Omega}$ was set to a uniform distribution on $[-1,1]$. We transformed the posterior of $\tilde{\Omega}$ to posterior of $\delta\hat{\varphi}_{2}$, and compared it with the ``hierarchically combined'' posterior of $\delta\hat{\varphi}_{2}$, which was calculated by using a modification of SEOBNRv4\_{}ROM model and all GWTC-3 events data, in tests of general relativity with GWTC-3 performed by LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration (\cite{LIGO_Virgo_KAGRA_work}). The comparison of $\delta\hat{\varphi}_{2}$ results is shown in Figure~\ref{comparison}.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=\textwidth]{comparison.png}
+        \caption{Comparison of $\delta\hat{\varphi}_{2}$ results.}
+        \label{comparison}
+    \end{figure}
+
+    \section{Acknowledgments}
+
+    This research has made use of data, software and/or web tools obtained from the Gravitational Wave Open Science Center (https://www.gw-openscience.org/), a service of the LIGO Laboratory, the LIGO Scientific Collaboration and the Virgo Collaboration. LIGO is funded by the U.S. National Science Foundation. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale della Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain.
+
+    This research has made use of Parallel Bilby v2.0.2 \cite{pbilby_paper, bilby_paper}, a parallelised Bayesian inference Python package, and Dynesty v2.1.2 \cite{dynesty_paper, skilling2004, skilling2006}, a nested sampler, to perform Bayesian parameter estimation.
+
+    /*Acknowledgments to Taiji*/
+
+    \section{Bibliography}
+
+    \bibliographystyle{abbrv}
+    \bibliography{notes}
+
+\end{document}
