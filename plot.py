@@ -12,7 +12,7 @@ eta = result.posterior["symmetric_mass_ratio"].to_numpy()
 
 varphi_2 = (20/9) * ((743/366) + (11/4)*eta)
 varphi_2 = (128 * np.pi * eta * tilde_Omega) / (3 * varphi_2)
-varphi_2_LVK = np.loadtxt("posterior_hierarchical_seob_dphi2_gwtc-3.dat")
+varphi_2_LVK = np.loadtxt("par_GW200129A_seob_dphi2.dat")
 
 fig, ax = plt.subplots(layout="constrained")
 result = ax.hist(varphi_2, bins="auto", density=True, histtype="step")
