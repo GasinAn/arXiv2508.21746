@@ -50,4 +50,5 @@ result = bilby.run_sampler(
     npool=10,
     verbose=True,
     clean=True,
+    plot=True,
 )
