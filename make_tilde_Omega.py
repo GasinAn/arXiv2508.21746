@@ -13,9 +13,9 @@ events = ("GW191129_134029",
 )
 
 for event in events:
-    dphi2 = np.loadtxt(f"dphi2/par_{event}_seob_dphi2.dat")
+    dphi2 = np.loadtxt(f"data/dphi2/par_{event}_seob_dphi2.dat")
 
-    data = read(f"eta/IGWN-GWTC3p0-v2-{event}_PEDataRelease_mixed_cosmo.h5")
+    data = read(f"data/eta/IGWN-GWTC3p0-v2-{event}_PEDataRelease_mixed_cosmo.h5")
     samples_dict = data.samples_dict
     posterior_samples = samples_dict["C01:SEOBNRv4PHM"]
     eta = posterior_samples["symmetric_mass_ratio"]
@@ -25,4 +25,4 @@ for event in events:
     phi2 = (20/9) * ((743/366) + (11/4)*eta)
     tilde_Omega = (3 * phi2 * dphi2) / (128 * np.pi * eta)
 
-    np.savetxt(f"tilde_Omega/{event}_tilde_Omega.txt", tilde_Omega)
+    np.savetxt(f"data/tilde_Omega/{event}_tilde_Omega.txt", tilde_Omega)
