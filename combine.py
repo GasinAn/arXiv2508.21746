@@ -27,12 +27,12 @@ def hyper_prior(dataset, mu, sigma):
 for sample in samples:
     sample["prior"] = 1 / 2
 
-#evidences = [result.log_evidence for result in results]
+evidences = numpy.zeros(len(events))
 
 hp_likelihood = bilby.hyper.likelihood.HyperparameterLikelihood(
     posteriors=samples,
     hyper_prior=hyper_prior,
-    #log_evidences=evidences,
+    log_evidences=evidences,
     max_samples=500,
 )
 
@@ -47,6 +47,7 @@ result = bilby.run_sampler(
     use_ratio=False,
     outdir='outdir',
     label='label',
+    npool=10,
     verbose=True,
     clean=True,
 )
