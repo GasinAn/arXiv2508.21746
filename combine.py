@@ -15,12 +15,12 @@ events = ("GW191129_134029",
 
 samples = []
 for event in events:
-    tilde_Omega = numpy.loadtxt(f"data/tilde_Omega/{event}_tilde_Omega.txt")
-    samples.append(pandas.DataFrame({"tilde_Omega": tilde_Omega[:100000]}))
+    dlnG2 = numpy.loadtxt(f"data/dlnG2/{event}_dlnG2.txt")
+    samples.append(pandas.DataFrame({"dlnG2": dlnG2[:100000]}))
 
 def hyper_prior(dataset, mu, sigma):
     return (
-        numpy.exp(-((dataset["tilde_Omega"] - mu) ** 2) / (2 * sigma**2))
+        numpy.exp(-((dataset["dlnG2"] - mu) ** 2) / (2 * sigma**2))
         / (2 * numpy.pi * sigma**2) ** 0.5
     )
 

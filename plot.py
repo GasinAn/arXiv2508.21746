@@ -7,10 +7,10 @@ posterior = result.posterior
 mu, sigma = posterior["mu"], posterior["sigma"]
 
 rng = np.random.default_rng()
-tilde_Omega = rng.normal(mu, sigma, (posterior.shape[0], posterior.shape[0]))
-tilde_Omega = tilde_Omega.reshape(tilde_Omega.size)
+dlnG2 = rng.normal(mu, sigma, (posterior.shape[0], posterior.shape[0]))
+dlnG2 = dlnG2.reshape(dlnG2.size)
 
 fig, ax = plt.subplots(layout="constrained")
-result = ax.hist(tilde_Omega, bins="auto", density=True, histtype="step")
-ax.set_xlabel(r"$\tilde{\Omega}$")
+result = ax.hist(dlnG2, bins="auto", density=True, histtype="step")
+ax.set_xlabel(r"${(G'/G)}^2[$yr${}^{-1}]$")
 fig.savefig("result.png")
