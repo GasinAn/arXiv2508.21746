@@ -16,7 +16,7 @@ events = ("GW191129_134029",
 samples = []
 for event in events:
     dlnG2 = numpy.loadtxt(f"data/dlnG2/{event}_dlnG2.txt")
-    samples.append(pandas.DataFrame({"dlnG2": dlnG2[:100000]}))
+    samples.append(pandas.DataFrame({"dlnG2": dlnG2}))
 
 def hyper_prior(dataset, mu, sigma):
     return (
@@ -25,7 +25,7 @@ def hyper_prior(dataset, mu, sigma):
     )
 
 for sample in samples:
-    sample["prior"] = 1 / 2
+    sample["prior"] = 1
 
 evidences = numpy.zeros(len(events))
 
@@ -36,17 +36,17 @@ hp_likelihood = bilby.hyper.likelihood.HyperparameterLikelihood(
     max_samples=500,
 )
 
-hp_priors = dict(mu=bilby.core.prior.Uniform(-1.0, 1.0, 'mu', r'$\mu$'),
-                 sigma=bilby.core.prior.Uniform(0.0, 1.0, 'sigma', r'$\sigma$'))
+hp_priors = dict(mu=bilby.core.prior.Uniform(-1.0, 1.0, "mu", r"$\mu$"),
+                 sigma=bilby.core.prior.Uniform(0.0, 1.0, "sigma", r"$\sigma$"))
 
 result = bilby.run_sampler(
     likelihood=hp_likelihood,
     priors=hp_priors,
-    sampler='dynesty',
+    sampler="dynesty",
     nlive=1000,
     use_ratio=False,
-    outdir='outdir',
-    label='label',
+    outdir="outdir",
+    label="label",
     npool=8,
     verbose=True,
     clean=True,

@@ -12,5 +12,5 @@ dlnG2 = dlnG2.reshape(dlnG2.size)
 
 fig, ax = plt.subplots(layout="constrained")
 result = ax.hist(dlnG2, bins="auto", density=True, histtype="step")
-ax.set_xlabel(r"${(G'/G)}^2[$yr${}^{-1}]$")
+ax.set_xlabel(r"${(G'/G)}^2[$yr${}^{-2}]$")
 fig.savefig("result.png")
