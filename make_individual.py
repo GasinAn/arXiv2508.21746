@@ -1,4 +1,5 @@
 import numpy as np
+import matplotlib.pyplot as plt
 from pesummary.io import read
 from astropy.constants import G, c
 
@@ -30,3 +31,8 @@ for event in events:
     dlnG2 = (3 * phi2 * dphi2) / (104 * eta * (M*factor) * (D_L/c))
 
     np.savetxt(f"data/dlnG2/{event}_dlnG2.txt", dlnG2)
+
+    fig, ax = plt.subplots(layout="constrained")
+    result = ax.hist(dlnG2, bins="auto", density=True, histtype="step")
+    ax.set_xlabel(r"${(G'/G)}^2[$yr${}^{-2}]$")
+    fig.savefig(f"data/dlnG2/{event}_result.png")
