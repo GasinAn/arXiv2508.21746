@@ -4,13 +4,6 @@
 \usepackage{amsthm}
 \usepackage{graphicx}
 \usepackage{hyperref}
-\usepackage{mathrsfs}
-\usepackage{syntonly}
-\usepackage{textcomp}
-\usepackage{ulem}
-%\syntaxonly
-\hyphenation{}
-\normalem
 \hypersetup{
     colorlinks,
     linkcolor=blue,
@@ -18,16 +11,7 @@
     urlcolor=cyan,
     citecolor=red,
 }
-\def\b{\boldsymbol}
 \def\d{\mathrm{d}}
-\def\p{\partial}
-\def\ph{\phantom}
-\def\t{\text}
-\def\ti{\tilde}
-\def\v{\vec}
-\def\La{\Leftarrow}
-\def\Ra{\Rightarrow}
-\newcommand{\tabincell}[2]{\begin{tabular}{@{}#1@{}}#2\end{tabular}}
 \title{}
 \author{}
 \date{}
@@ -35,41 +19,35 @@
 
     \section{Methods}
 
-    In a previous paper (\cite{our_work}), we studied the effect of gravitational constant variation on the propagation of gravitational waves. The result shows that if gravitational constant has a space variation, $G=G(r)$, the gravitational wave in a certain angular frequency $h(r,t)=H(r)e^{-i\omega t}=H(r)e^{-i2\pi ft}$ will approximately satisfy
-    \begin{equation}
-        H(r) = \sqrt{\frac{G(r)}{G(0)}} \left[1+\frac{\Xi(r)-\Xi(0)}{4\omega^2}\right] e^{-i\frac{\int_0^r\Xi(r')\,dr'}{2\omega}} H(0),
-    \end{equation}
-    where $\Xi$ can be expressed by $G$ and $\frac{dG}{dr}$ (see \cite{our_work}). we define three new parameters $\gamma=\sqrt{\frac{G(r)}{G(0)}}$, $\xi=\frac{\Xi(r)-\Xi(0)}{4(2\pi)^2}$ and $\Omega=-\frac{\int_0^r\Xi(r')\,dr'}{2(2\pi)}$, then
-    \begin{equation}
-        H(r) = \gamma (1+\xi f^{-2}) e^{i\Omega f^{-1}} H(0).\label{H_r}
-    \end{equation}
-    In \cite{our_work}, we found that for any general gravitational wave $h(r,t)=\int\tilde{h}(r;f)e^{-i2\pi ft}\,df$, it satisfies a linear differential equation. If for any $f$, 
-    \begin{equation}
-        \tilde{h}(r;f) = \gamma (1+\xi f^{-2}) e^{i\Omega f^{-1}} \tilde{h}(0;f),\label{tilde_h_r_f}
-    \end{equation}
-    then $\tilde{h}(r;f)e^{-i2\pi ft}$ will satisfy that differential equation, and their linear combination $h(r,t)$ will also satisfy that differential equation. Therefore $H(r)$ in \eqref{H_r} is actually equivalent to $\tilde{h}(r;f)$, and \eqref{tilde_h_r_f} gives us the modification of waveform (from $\tilde{h}(0;f)$ to $\tilde{h}(r;f)$) due to the space variation of gravitational constant.
+    In this research, we performed parameter estimations to GW170817 by using Parallel Bilby \cite{pbilby_paper, bilby_paper}. For the new parameter $G'/G$ where $G'=\d G/\d t$, according to our previous research \cite{our_work}, we believe that $\left|(G'/G)D_L\right|<100$, therefore we assumed a prior of $G'/G$ to a uniform distribution in a range between $\pm 1\times10^{-14}$ s${}^{-1}$ $\sim$ $\pm 3.2\times10^{-7}$ yr${}^{-1}$. We fixed the prior of the sky location to result from electromagnetic (EM) observations \cite{skylocation}, since the result is in high precision. We also assumed a Gaussian prior of detector-frame luminosity distance $D_L$ to result from EM observations \cite{dl, LVKGW170817}, with an extra $9\sigma$ bound to limit the parameter samples in a finite region. We assumed priors of other parameters to be the same with the priors assumed in research made by LIGO Scientific Collaboration and Virgo Collaboration (LV) \cite{LVKGW170817}. There were two priors, a ``low-spin'' prior and a ``high-spin'' prior, of spin assumed in \cite{LVKGW170817}, and we used both of them.
 
-    /*some reasons*/ In this paper we focus on $\Omega$. We fix $\gamma=1$ and $\xi=0$, then \eqref{tilde_h_r_f} is simplified to
+    The data of GW strain we used is published on the Gravitational Wave Open Science Center (GWOSC). In the data we used, the glitch appeared in the LIGO-Livingston detector \cite{L1glitch} was removed. The data of noise power spectral density (PSD) we used was used in the LV research \cite{LVKGW170817}.
+
+    %The waveforms we used are waveforms modified from SEOBNRv4\_{}ROM\_{}NRTidal and IMRPhenomPv2\_{}NRTidal, which were both used in the LV research \cite{LVKGW170817}, are we use $\tilde{h}_0(f)$ to denote the frequency domain strain calculated from these original waveforms.
+    The waveforms we used are waveforms modified from IMRPhenomPv2\_{}NRTidal, which was used in the LV research \cite{LVKGW170817}, are we use $\tilde{h}_0(f)$ to denote the frequency domain strain calculated from this original waveform.
+
+    The modification of waveforms were from our previous research \cite{our_work}. In that research, we analyzed effects of the gravitational constant variation during propagations of gravitational waves (GWs). The result showed that if gravitational constant has a time variation, $G=G(t)$, the frequency domain strain $\tilde{h}(f)$ with the lowest order modification of amplitude and phase will approximately satisfy
     \begin{equation}
-        \tilde{h}(r;f) = e^{i\Omega f^{-1}} \tilde{h}(0;f).
+        \tilde{h}(f) = \sqrt{\frac{G_\text{d}}{G_\text{s}}}
+        e^{-i\frac{\int\Xi}{4\pi f}}
+        \tilde{h}_0(f),\label{modified_waveform_0}
     \end{equation}
-    For binary sources, we define dimensionless parameters $\tilde{\Omega}=G_0M(1+z)\Omega/c^3$ and $\tilde{f}=G_0M(1+z)f/c^3$, where $M$ is the total mass of binary, then
+    where ``$\text{d}$'' and ``$\text{s}$'' denote to the detector and the source, and $\Xi$ can be expressed by $G$ and $G'$. In our previous research \cite{our_work}, we analyzed modifications of GW strains caused by the gravitational constant variation by using two analytical methods, which were based on modifications of the Fierz-Pauli (F-P) action and the perturbation of Einstein-Hilbert (E-M) action in Minkowski spacetime respectively. In this research, we used the result which was based on the modification of the F-P action, since that result was consistent with the result of another research made by us \cite{our_work2}. Then $\Xi$ will satisfy
     \begin{equation}
-        \tilde{h}(r;f) = e^{i\tilde{\Omega}\tilde{f}^{-1}} \tilde{h}(0;f).\label{tilde_Omega}
+        \Xi=\frac{3}{4}\left(\frac{G'}{G}\right)^2.
     \end{equation}
-    We find that $\tilde{\Omega}$ can be related to parameter $\delta\hat{\varphi}_{2}$ defined in tests of general relativity with GWTC-3 performed by LIGO Scientific Collaboration, Virgo Collaboration and KAGRA Collaboration (\cite{LIGO_Virgo_KAGRA_work}). In these tests, the researchers used a waveform with a inspiral phasing
+    We use a natural unit that $c=1$. We assumed that $G'/G$ is nearly a constant during the propagation of GWs, and then \eqref{modified_waveform_0} can be rewritten to
     \begin{equation}
-        \varphi_{\text{PN}}(f) = 2\pi f t_{\text{c}} - \varphi_{\text{c}} - \frac{\pi}{4} + \frac{3}{128\eta} (\pi \tilde{f})^{-5/3} \sum_{i=1}^{7} [\varphi_{i} + \varphi_{il} \log(\pi \tilde{f})](\pi \tilde{f})^{i/3}.
+        \tilde{h}(f) = e^{\frac{1}{2}\left(\frac{G'}{G}\right)D_L}
+        e^{-i\frac{\frac{3}{4}\left(\frac{G'}{G}\right)^2 D_L}{4\pi f}}
+        \tilde{h}_0(f).
     \end{equation}
-    They introduced a group of parametric deviations to this inspiral phasing. For $\varphi_{2}$, they introduced a deviation $\varphi_{2} \to \varphi_{2}(1+\delta\hat{\varphi}_{2})$. This deviation will induce a deviation $\varphi_{\text{PN}} \to \varphi_{\text{PN}}+\delta{\varphi_{\text{PN}}}_{\varphi_{2}}$, where
+    We also employed parameter estimation using waveforms with only the lowest order modification of amplitude, and the frequency domain strain $\tilde{h}(f)$ calculated from those waveforms are in the form of
     \begin{equation}
-        \delta{\varphi_{\text{PN}}}_{\varphi_{2}}(f) = \frac{3}{128\eta} \varphi_{2}\delta\hat{\varphi}_{2} (\pi \tilde{f})^{-1}.\label{delta_hat_varphi_2}
+        \tilde{h}(f) = e^{\frac{1}{2}\left(\frac{G'}{G}\right)D_L}
+        \tilde{h}_0(f).
     \end{equation}
-    We combine \eqref{tilde_Omega} and \eqref{delta_hat_varphi_2} (specifically, $\tilde{\Omega}\tilde{f}^{-1}$ and $\delta{\varphi_{\text{PN}}}_{\varphi_{2}}$), and then we maintain the relation between $\tilde{\Omega}$ and $\delta\hat{\varphi}_{2}$ as
-    \begin{equation}
-        \tilde{\Omega}=\frac{3\varphi_{2}\delta\hat{\varphi}_{2}}{128\pi\eta}
-    \end{equation}
-    where $\varphi_{2} = \frac{20}{9}(\frac{743}{366}+\frac{11}{4}\eta)$ and $\eta$ is the symmetric mass ratio of binary \cite{PhysRevD.80.084043}.
+    The phase modification had a divergence at $f=0$. However, all parameter estimations which based on frequency domain waveforms to GW events limit the frequency range of waveforms in a range $[f_\text{min},f_\text{max}]$ where $f_\text{min}>0$. The frequency range $[f_\text{min},f_\text{max}]$ we set was the same with the LV research \cite{LVKGW170817}, and when we used a waveform with the phase modification, we made no modification at $f=0$, which was not relevant to our result.
 
     \section{Results}
 
