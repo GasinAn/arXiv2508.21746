@@ -65,6 +65,105 @@
         \caption{Results calculated by using the ``high-spin'' prior.}\label{fig_high_spin}
     \end{figure}
 
+    \section{Discussions}
+
+    We use the familiar Fisher information matrix method to estimate the sensitivity of detection. For a certain frequency domain waveform $\tilde{h}(f;\theta_1,\dots,\theta_n)$ and a one-side noise power spectral density $S_N(f)$, the components of the Fisher information matrix $\Gamma_{\theta_i\theta_j}$ will be
+    \begin{equation}
+        \Gamma_{\theta_i\theta_j}=(\partial_{\theta_i}\tilde{h}\mid\partial_{\theta_j}\tilde{h}),
+    \end{equation}
+    in which the noise-weighted inner product $(p\mid q)$ is
+    \begin{equation}
+        (p\mid q)=2\int\frac{\tilde{p}(f)\tilde{q}^*(f)+\tilde{p}^*(f)\tilde{q}(f)}{S_{N}(f)}\,\d f.
+    \end{equation}
+
+    Since $\tilde{h}_0\propto1/D_L$, for $\tilde{h}_{\text{a}}$,
+    \begin{equation}
+        {\partial}_{D_L}\tilde{h}_{\text{a}}=\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\tilde{h}_0,
+    \end{equation}
+    \begin{equation}
+        {\partial}_{G'/G}\tilde{h}_{\text{a}}=\frac{D_{L}}{2}\tilde{h}_0,
+    \end{equation}
+    and
+    \begin{equation}
+        \Gamma_{\text{a},D_LD_L}=4\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)^2\int\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    \begin{equation}
+        \Gamma_{\text{a},D_L(G'/G)}=4\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\frac{D_{L}}{2}\int\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    \begin{equation}
+        \Gamma_{\text{a},(G'/G)(G'/G)}=4\left(\frac{D_{L}}{2}\right)^2\int\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f.
+    \end{equation}
+    The optimal value of the signal-to-noise ratio $\rho$ satisfies
+    \begin{equation}
+        \rho^2=4\int\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    and it is easy to find that all of $\Gamma_{\text{a},D_LD_L}$, $\Gamma_{\text{a},D_L(G'/G)}$, and $\Gamma_{\text{a},(G'/G)(G'/G)}$ are proportional to $\rho^2$.
+
+    For $\tilde{h}_{\text{a\&{}p}}$,
+    \begin{equation}
+        {\partial}_{D_L}\tilde{h}_{\text{a\&{}p}}={\partial}_{D_L}\tilde{h}_{\text{a}}+\left[- \frac{i (3/4)(G'/G)^{2} }{4 \pi f}\right]\tilde{h}_0,
+    \end{equation}
+    \begin{equation}
+        {\partial}_{G'/G}\tilde{h}_{\text{a\&{}p}}={\partial}_{G'/G}\tilde{h}_{\text{a}}+\left[- \frac{i (3/4)(G'/G)D_L }{2 \pi f}\right]\tilde{h}_0,
+    \end{equation}
+    and
+    \begin{equation}
+        \Gamma_{\text{a\&{}p},D_LD_L}=\Gamma_{\text{a},D_LD_L}+4\int\left[\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\right]^2\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    \begin{equation}
+        \Gamma_{\text{a\&{}p},D_L(G'/G)}=\Gamma_{\text{a},D_L(G'/G)}+4\int\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\frac{ (3/4)(G'/G)D_L }{2 \pi f}\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    \begin{equation}
+        \Gamma_{\text{a\&{}p},(G'/G)(G'/G)}=\Gamma_{\text{a},(G'/G)(G'/G)}+4\int\left[\frac{ (3/4)(G'/G)D_L }{2 \pi f}\right]^2\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f.
+    \end{equation}
+    We define changes of the Fisher information matrix provided by the phase modification to be
+    \begin{equation}
+        \Gamma_{\text{p},D_LD_L}=4\int\left[\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\right]^2\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    \begin{equation}
+        \Gamma_{\text{p},D_L(G'/G)}=4\int\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\frac{ (3/4)(G'/G)D_L }{2 \pi f}\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f,
+    \end{equation}
+    \begin{equation}
+        \Gamma_{\text{p},(G'/G)(G'/G)}=4\int\left[\frac{ (3/4)(G'/G)D_L }{2 \pi f}\right]^2\frac{|\tilde{h}(f)|^2}{S_{n}(f)}\,\d f.
+    \end{equation}
+
+    If $|\Gamma_{\text{p},D_LD_L}|\sim|\Gamma_{\text{a},D_LD_L}|$, $|\Gamma_{\text{p},D_L(G'/G)}|\sim|\Gamma_{\text{a},D_L(G'/G)}|$, and $|\Gamma_{\text{p},(G'/G)(G'/G)}|\sim|\Gamma_{\text{a},(G'/G)(G'/G)}|$, there should be
+    \begin{equation}
+        \frac{ (3/4)(G'/G)^{2} }{4 \pi  f}\sim\left|\frac{G'/G}{2 } - \frac{1}{D_{L}}\right|,\label{sim_eq_from_D_L}
+    \end{equation}
+    \begin{equation}
+        \frac{ (3/4)\left|G'/G\right|D_L }{2 \pi f}\sim\frac{D_{L}}{2 }.\label{sim_eq_from_dlnG}
+    \end{equation}
+    For equation~\eqref{sim_eq_from_D_L}, if $\frac{G'/G}{2 } - \frac{1}{D_{L}}\geq0$,
+    \begin{equation}
+        \frac{ 3/4 }{2 \pi  f}(G'/G)^{2}-(G'/G)+\frac{2}{D_{L}}\sim0,\label{sim_eq_from_D_L_ge}
+    \end{equation}
+    and if $\frac{G'/G}{2 } - \frac{1}{D_{L}}\leq0$,
+    \begin{equation}
+        \frac{ 3/4}{2 \pi  f}(G'/G)^{2}+(G'/G)-\frac{2}{D_{L}}\sim0.\label{sim_eq_from_D_L_le}
+    \end{equation}
+    If we regard equation~\eqref{sim_eq_from_D_L_ge} and equation~\eqref{sim_eq_from_D_L_le} as quadratic equations with variable $G'/G$, the discriminant $\Delta$ will be $1-4\frac{ 3/4}{2 \pi  f}\frac{2}{D_{L}}$ and $1+4\frac{ 3/4}{2 \pi  f}\frac{2}{D_{L}}$ respectively. However, for $f>10^{-4}\,\text{Hz}$ and $D_L>1\,\text{pc}$, $4\frac{ 3/4}{2 \pi  f}\frac{2}{D_{L}}\ll1$, therefore $\sqrt\Delta$ will be approximate to $1-2\frac{ 3/4}{2 \pi  f}\frac{2}{D_{L}}$ and $1+2\frac{ 3/4}{2 \pi  f}\frac{2}{D_{L}}$ respectively, and
+    \begin{equation}
+        \left|\frac{G'}{G}\right|\sim\frac{8\pi f}{3}
+    \end{equation}
+    or
+    \begin{equation}
+        \frac{G'}{G}\sim\frac{2}{D_{L}}.
+    \end{equation}
+    For $f>10^{-4}\,\text{Hz}$ and $D_L>1\,\text{pc}$, $8\pi f/3\gg2/D_L>0.1\,\text{yr}^{-1}$, therefore, if in the real world, $\left|G'/G\right|\ll0.1\,\text{yr}^{-1}$, there will be
+    \begin{equation}
+        \frac{ (3/4)(G'/G)^{2} }{4 \pi  f}\ll\left|\frac{G'/G}{2 } - \frac{1}{D_{L}}\right|.\label{conclusion_of_sim_eq_from_D_L}
+    \end{equation}
+    For equation~\eqref{sim_eq_from_dlnG},
+    \begin{equation}
+        \left|\frac{G'}{G}\right|\sim\frac{4\pi f}{3}.
+    \end{equation}
+    Again, for $f>10^{-4}\,\text{Hz}$ and $D_L>1\,\text{pc}$, $4\pi f/3\gg2/D_L>0.1\,\text{yr}^{-1}$, and therefore, if in the real world, $\left|G'/G\right|\ll0.1\,\text{yr}^{-1}$, there will be
+    \begin{equation}
+        \frac{ (3/4)\left|G'/G\right|D_L }{2 \pi f}\ll\frac{D_{L}}{2 }.\label{conclusion_of_sim_eq_from_dlnG}
+    \end{equation}
+    When equation~\eqref{conclusion_of_sim_eq_from_D_L} and equation~\eqref{conclusion_of_sim_eq_from_dlnG} are satisfied, $|\Gamma_{\text{p},D_LD_L}|\ll|\Gamma_{\text{a},D_LD_L}|$, $|\Gamma_{\text{p},D_L(G'/G)}|\ll|\Gamma_{\text{a},D_L(G'/G)}|$, and $|\Gamma_{\text{p},(G'/G)(G'/G)}|\ll|\Gamma_{\text{a},(G'/G)(G'/G)}|$. We can achieve the conclusion that for $f>10^{-4}\,\text{Hz}$ and $D_L>1\,\text{pc}$, if $\left|G'/G\right|\ll0.1\,\text{yr}^{-1}$, adding phase modifications of waveforms will have almost no contributions to detections of $\left|G'/G\right|$.
+
     \section{Acknowledgments}
 
     This research has made use of data, software and/or web tools obtained from the Gravitational Wave Open Science Center (https://www.gw-openscience.org/), a service of the LIGO Laboratory, the LIGO Scientific Collaboration and the Virgo Collaboration. LIGO is funded by the U.S. National Science Foundation. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale della Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain.
