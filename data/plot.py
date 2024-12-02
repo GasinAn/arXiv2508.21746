@@ -13,7 +13,7 @@ for spin_prior in ('high', 'low'):
     def hist_dlnG(fname):
         result = bilby.read_in_result(fname)
         dlnG = (result.posterior['dlnG'].to_numpy()*(1/s)).to(1/yr).value
-        plt.hist(dlnG, bins='auto', histtype='step')
+        plt.hist(dlnG, bins='auto', density=True, histtype='step')
         print(az.hdi(dlnG, hdi_prob=0.9))
 
     for dir in dirs:
