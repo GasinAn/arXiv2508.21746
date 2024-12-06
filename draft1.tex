@@ -1,0 +1,198 @@
+\documentclass[prd,aps,a4paper,superscriptaddress,twocolumn,nofootinbib]{revtex4}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{xcolor}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{slashed}
+\usepackage{amsmath}
+\usepackage{latexsym}
+\usepackage{amssymb}
+\usepackage{mathrsfs}
+\usepackage{amsfonts}
+%\usepackage{hyperref}
+%\usepackage{breakurl}
+\usepackage{xspace}
+\allowdisplaybreaks
+
+\begin{document}
+\title{The effect of the gravitational constant variation on the phase of gravitational waves}
+
+\author{Jiachen An} %gasin185@163.com
+\affiliation{Institute for Frontiers in Astronomy and Astrophysics, Beijing Normal University, Beijing 102206, China}
+\affiliation{Department of Astronomy, Beijing Normal University, Beijing 100875, China}
+\author{Bing Sun} %bingsun@mail.bnu.edu.cn
+\affiliation{Department of Basic Courses, Beijing University of Agriculture, Beijing 102206, China}
+\author{Zhoujian Cao
+\footnote{corresponding author}} \email[Zhoujian Cao: ]{zjcao@amt.ac.cn}
+\affiliation{Institute for Frontiers in Astronomy and Astrophysics, Beijing Normal University, Beijing 102206, China}
+\affiliation{Department of Astronomy, Beijing Normal University, Beijing 100875, China}
+\affiliation{School of Fundamental Physics and Mathematical Sciences, Hangzhou Institute for Advanced Study, UCAS, Hangzhou 310024, China}
+
+\begin{abstract}
+We have previously investigated the effect of the gravitational constant variation on the gravitational wave propagation. Pure theoretical analysis indicates that the leading order effect of the gravitational constant variation corrects the amplitude of gravitational waves, and the second order effect corrects the phase of gravitational waves. Due to the matched filtering technique used by gravitational wave data analysis, the phase is more important than the amplitude. In the current paper we use LIGO-VIRGO-KAGRA data to constrain the gravitational constant variation. We find that we need wait $D_L\rho$ improves $n$ orders compared to current detection state then we can use phase correction to get constraint $\frac{G'}{G}\sim10^{-n}$/yr for gravitational wave events without electromagnetic counterparts. For gravitational wave events with electromagnetic counterparts, the phase correction can always be neglected to constraint $\frac{G'}{G}$.
+\end{abstract}
+
+% key words: Gravitational wave; variation of gravitational constant; Yukawa deviation of gravity; coalescence of binary compact objects; GW170817
+\maketitle
+
+\section{Introduction}
+People have three reasons to doubt that the gravitational constant may vary respect to time and/or space. One is the large numbers hypothesis proposed by Dirac \cite{DIRAC1937}. The second one is the possible explanation of dark matter \cite{GOLDMAN1992219,2005JCAP...05..003M}, dark energy \cite{2007IJMPD..16.1791R} and even Hubble tension \cite{PhysRevD.104.L021303,2024arXiv241115301B}. The third one is that many alternative theories to general relativity, including extra dimension \cite{PhysRevLett.52.489}, can be effectively looked as Einstein equation together with a varying gravitational constant \cite{WANG2022137416}. In another words, the observational constraint of the gravitational constant variation will give us many insights to the fundamental physics, especially gravity, and cosmology.
+
+People have spent much attention to constrain the gravitational constant variation through laboratory experiments and astrophysical observations. Laboratory experiments use the theoretical framework of Newton inverse square rule to measure the gravitational constant variation respect to distance between two objects \cite{PhysRevLett.108.081101,PhysRevLett.126.211101}. The astrophysical observations used to constrain the gravitational constant variation include the solar evolution \cite{PhysRevLett.36.833}, lunar occultations and eclipses \cite{1973Natur.241..519M}, paleontological evidences \cite{PhysRevLett.72.454}, white dwarf cooling and pulsations \cite{2013JCAP...06..032C}, neutron star masses and ages \cite{PhysRevLett.77.1432}, star cluster evolutions \cite{1996A&A...312..345D}, big bang nucleosynthesis abundances \cite{2020EPJC...80..148A}, asteroseismology \cite{2019ApJ...887L...1B}, lunar laser ranging \cite{2018CQGra..35c5015H}, evolutions of planetary orbits \cite{2018NatCo...9..289G}, binary pulsars \cite{2019MNRAS.482.3249Z}, high-resolution quasar spectra \cite{2021GReGr..53...37L}, gravitational wave observations of binary neutron stars \cite{PhysRevLett.126.141104,WANG2022137416} and supernovae \cite{2018JCAP...10..052Z}.
+
+The gravitational constant variation may affect the gravitational waveform \cite{PhysRevD.81.064018,WANG2022137416,An2023,SUN2024138350}. Consequently ones can use matched filtering technique to constraint the gravitational constant variation based on gravitational wave detection.
+
+Phenomenologically the observed gravitational constant is an effective gravitational constant \cite{PhysRevLett.108.081101,PhysRevLett.126.211101}. There are two ways to understand the effective gravitational constant. One is taking it as a dynamical field on the spacetime \cite{PhysRevD.81.064018,WANG2022137416}. The another one is looking it as a pre-fixed field without any dynamics \cite{An2023,SUN2024138350}. When the effective gravitational constant is a dynamical field, the dipole radiation of gravitational wave will appear \cite{PhysRevLett.108.081101,PhysRevLett.126.211101}. In contrast, if the effective gravitational constant is somehow a pre-fixed field, there is no extra radiation of gravitational wave than general relativity. But the variation of the effective gravitational constant does affect the propagation of gravitational waves \cite{PhysRevD.81.064018,WANG2022137416}. In fact when the effective gravitational constant is a dynamical field on the spacetime, the same effect on the propagation of gravitational waves will appear.
+
+Along with our previous works \cite{An2023,SUN2024138350}, we still look the effective gravitational constant as a pre-fixed field in the current paper. In the next section we will review the variation of the effective gravitational constant effects on the propagation of gravitational waves. Especially the corrected gravitational waveform is explained there. After that we apply the corrected waveform to LIGO-VIRGO-KAGRA (LVK) data to constrain the gravitational constant variation. We will find that the amplitude correction dominates the data while the phase correction is undetectable for current detection accuracy. Following that we use Fisher matrix analysis to predict in what situations the phase correction should be considered. Finally we conclude our paper in the last section.
+
+We use geometric units $c=G=1$ through the current paper.
+
+\section{gravitational waveform correction due to the variation of the effective gravitational constant}
+In the previous works \cite{An2023,SUN2024138350}, we have found that both the amplitude and the phase of gravitational waves will be corrected (Eq.~(66) of \cite{SUN2024138350})
+\begin{align}
+&h=\frac{1+\Xi_d/4\omega^2}{1+\Xi_s/4\omega^2}\sqrt{\frac{G_d}{G_s}}e^{-i(\int\Xi\,d\zeta)/2\omega}h_0,\\
+&\Xi=-\frac{13}{4}\left(\frac{G'}{G}\right)^2,\label{eq3}
+\end{align}
+where $G'$ means the derivative of the effective gravitational constant respect to the affine parameter $\zeta$ of the trajectory when the gravitational wave propagates. In the above equation, $\omega$ means the circular frequency of the gravitational wave, the subscripts $d$ and $s$ mean the detector position and the source position respectively, and $h_0$ means the waveform predicted by standard general relativity (GR), $h$ means the corrected waveform. For compact binary coalescence (CBC), we can equivalently write the waveform correction as
+\begin{align}
+&h(f)=\gamma(1+A(Mf)^{-2})e^{i\Omega(Mf)^{-1}}h_0(f),\label{eq1}\\
+&\gamma\equiv\sqrt\frac{G_d}{G_s},\\
+&A\equiv\frac{M^2(\Xi_d-\Xi_s)}{16\pi^2},\\
+&\Omega\equiv-\frac{M}{4\pi}\int\Xi\,d\zeta.
+\end{align}
+Here we have used $f$ to denote the frequency of the gravitational wave and used $M$ to denote the total mass of the CBC system.
+
+Based on the fact that $\frac{G'}{G}$ is a small quantity, we can approximate
+\begin{align}
+&\int\Xi\,d\zeta\approx\Xi D_L,\\
+&\Xi_d-\Xi_s\approx0,
+\end{align}
+where $D_L$ is the luminosity distance between the CBC and the detector. So Eq.~(\ref{eq1}) becomes
+\begin{align}
+h(f)\approx\sqrt{\frac{G_d}{G_s}}e^{-i\frac{\Xi D_L}{4\pi f}}h_0(f).\label{eq2}
+\end{align}
+
+Factor $\sqrt{\frac{G_d}{G_s}}$ in Eq.~(\ref{eq2}) corresponds to the amplitude correction which has been investigated in our previous works \cite{An2023,SUN2024138350}. Note that this amplitude correction completely degenerates with the parameter $D_L$ when ones analyze gravitational waves data, this correction is not detectable if $D_L$ is unknown in advance. This means binary black hole events which have no electromagnetic counterpart can not be used to constraint the variation of the effective gravitational constant. Since
+\begin{align}
+&G_d\approx G_s+G'D_L,\\
+&\frac{G_d}{G_s}\approx1+\frac{G'}{G}D_L,\\
+&\sqrt{\frac{G_d}{G_s}}\approx1+\frac{1}{2}\frac{G'}{G}D_L,
+\end{align}
+the amplitude correction behaves as big as $O(\frac{G'}{G})$.
+
+The phase factor $\frac{\Xi D_L}{4\pi f}$ in Eq.~(\ref{eq2}) corresponds to the phase correction. Reminding Eq.~(\ref{eq3}), we can see the phase correction introduced by the variation of the gravitational constant is about $O((\frac{G'}{G})^2)$. If ones look the effective gravitational constant as a dynamical field on the spacetime, additional -4PN phase correction will appear \cite{PhysRevD.81.064018,WANG2022137416}, which is as big as  $O(\frac{G'}{G})$.
+
+Formally the factor $\frac{\Xi D_L}{4\pi f}$ corresponds to 1st order Post-Newtonian term correction. Using the notation of GR test paper by LVK \cite{2021arXiv211206861T}, we have
+\begin{align}
+&\frac{13}{16}\left(\frac{G'}{G}\right)^2MD_L=\frac{3}{128\eta}\varphi_2\delta\varphi_2,\\
+&\frac{G'}{G}=\sqrt{\frac{3\varphi_2\delta\varphi_2}{104\eta MD_L}},\\
+&\varphi_2=\frac{20}{9}\left(\frac{743}{336}+\frac{11}{4}\eta\right),
+\end{align}
+where $\varphi_2$ is the 1PN phase coefficient of standard GR waveform and $\eta$ is the symmetric mass ratio of the two components of CBC. We follow the tradition to use $\delta\varphi_2$ to denote the deviation from GR. Based on GWTC-3 LVK has got constraint
+\begin{align}
+|\delta\varphi_2|\lesssim0.1.
+\end{align}
+The CBCs reported in GWTC-3 admit about $D_L\sim(100,10000)$Mpc $\sim(10^{16},10^{18})$ seconds and $M\sim(10,100)$M${}_\odot$ $\sim(10^{-5},10^{-4})$ seconds in geometric units. This means we have a rough constraint
+\begin{align}
+|\frac{G'}{G}|\lesssim10^{-7}/\text{sec}\sim1/\text{yr}.\label{eq4}
+\end{align}
+
+\section{constraint the variation of the gravitational constant with LVK data}
+According to our previous research \cite{An2023,SUN2024138350}, we assume that $|D_L\frac{G'}{G}| < 100$. Consequently we take the prior distribution of $\frac{G'}{G}$ as a uniform distribution in the range
+$|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr.
+
+\begin{figure*}
+\begin{tabular}{cc}
+\includegraphics[width=0.45\textwidth]{low_spin_1.eps}&
+\includegraphics[width=0.45\textwidth]{high_spin_1.eps}
+\end{tabular}
+\caption{Posterior distribution of $\frac{G'}{G}$ based on GW170817 data and waveform model IMRPhenomPv2\_NRTidal with the correction of variation of the gravitational constant. The green line corresponds to the result we got in \cite{SUN2024138350}.}\label{fig1}
+\end{figure*}
+The LVK data we used is provided by the Gravitational Wave Open Science Center (GWOSC). In the such data, the glitch appeared has been removed. The data of noise power spectral density (PSD) we used is the same as the LVK corresponding research.
+
+Regarding the theoretical waveform template for GR, we use SEOBNRv4\_ROM for binary black holes and IMRPhenomPv2\_NRTidal for neutron stars. When the variation of gravitational constant is considered, the correction described in the above section is implemented.
+
+We chose GW200129\_065458, which is the binary black hole with highest signal-to-noise ratio in GWTC-3, as the example of binary black hole to do the analysis. The resulted posterior distribution of $\frac{G'}{G}$ is a uniform distribution as its prior distribution. This fact is consistent to the rough estimation (\ref{eq4}).
+
+Our previous works \cite{An2023,SUN2024138350} did not consider the phase correction. In the following we check the constraint improvement when the phase correction is taken into consideration. Regarding GW170817, we use the result of electromagnetic observations \cite{2017ApJ...848L..12A} as the prior distribution of the sky location. We also assume a Gaussian prior of luminosity distance $D_L$ according to the result of electromagnetic observations \cite{2018ApJ...854L..31C,2019PhRvX...9a1001A}. The priors of other parameters are set according to the result got in \cite{2019PhRvX...9a1001A}. Like \cite{2019PhRvX...9a1001A}, we also investigate both a ``low-spin" prior study and a ``high-spin" prior study. We plot the resulted posterior distribution of $\frac{G'}{G}$ in Fig.~\ref{fig1}. For comparison we also plot the result we got in \cite{SUN2024138350} where $D_{LGW}$ and $D_{LEM}$ instead of the gravitational wave data are used. We can see the consistency between these results.
+
+From Fig.~\ref{fig1} we can notice that the phase correction can ignorably improve the constraint of the variation of the gravitational constant. As we analyzed in the above section, the phase correction behaves as $O((\frac{G'}{G})^2)$ instead of $O(\frac{G'}{G})$ as the amplitude correction. So the result of Fig.~\ref{fig1} is consistent to our analysis. And this ignorable improvement is also consistent to the uniform posterior result for binary black holes.
+
+\section{Fisher matrix analysis on the phase correction of the variation of the gravitational constant}
+In the above section we have applied the corrected waveform model affected by the variation of the gravitational constant to the LVK data. Unfortunately we find that the phase correction is ignorably small for the current gravitational wave observation data. We expect that when the sensitivity of gravitational wave detectors improve, the phase correction may be detectable. In this section, we will use fisher matrix analysis to check in what kind of situation the phase correction should be considered.
+
+For a certain frequency domain waveform $h(f;\theta_1,\cdots,\theta_n)$ and a one-side noise power spectral density $S_N(f)$, the components of the Fisher information matrix can be written as
+\begin{align}
+\Gamma_{\theta_i\theta_j}=\left(\partial_{\theta_i}h|\partial_{\theta_j}h\right),
+\end{align}
+in which the noise-weighted inner product is defined as
+\begin{align}
+\left(p|q\right)\equiv2\int\frac{p\bar{q}+\bar{p}q}{S_N}df,
+\end{align}
+where the over bar means the complex conjugate. Here we use $\theta_i$ to represent the gravitational waveform parameters.
+
+Based on the waveform (\ref{eq2}) and noting that $h_0\propto\frac{1}{D_L}$, we have
+\begin{align}
+&\partial_{D_L}h=\left(\frac{G'}{2G}-\frac{1}{D_L}-i\frac{13}{16\pi f}(\frac{G'}{G})^2\right)h_0,\\
+&\partial_{G'/G}h=\left(\frac{D_L}{2}-i\frac{13}{8\pi f}\frac{G'}{G}D_L\right)h_0.
+\end{align}
+Consequently we have the Fisher information matrix components
+\begin{align}
+\Gamma_{D_LD_L}&=4\left(\frac{G'}{2G}-\frac{1}{D_L}\right)^2\rho^2+\nonumber\\
+&+4\int[\frac{13}{16\pi f}(\frac{G'}{G})^2]^2\frac{|h_0|^2}{S_N}df,\\
+\Gamma_{D_L(G'/G)}&=2\left(\frac{G'}{2G}-\frac{1}{D_L}\right)D_L\rho^2+\nonumber\\
+&4\int[\frac{13}{16\pi f}(\frac{G'}{G})^2][\frac{13}{8\pi f}\frac{G'}{G}D_L]\frac{|h_0|^2}{S_N}df,\\
+\Gamma_{(G'/G)(G'/G)}&=D_L^2\rho^2+\nonumber\\
+&4\int[\frac{13}{8\pi f}\frac{G'}{G}D_L]^2\frac{|h_0|^2}{S_N}df
+\end{align}
+where
+\begin{align}
+\rho=\sqrt{\int\frac{|h_0|^2}{S_N}df}
+\end{align}
+is the matched filtering signal-to-noise ratio of the gravitational wave signal berried in the data. Based on the assumption that $\frac{G'}{G}$ is a small quantity, we can find that
+\begin{align}
+\det\Gamma&\propto16\left(\frac{G'}{2G}-\frac{1}{D_L}\right)^2\rho^2\int[\frac{13}{8\pi f}\frac{G'}{G}D_L]^2\frac{|h_0|^2}{S_N}df\nonumber\\
+&\propto(\frac{G'}{G})^2(\frac{G'}{2G}D_L-1)^2\rho^2.
+\end{align}
+
+Our data analysis result for binary black hole done in the above section tells us that current measurement accuracy is about $\frac{G'}{G}\sim10^{-7}$/sec. For this accuracy we have $\frac{G'}{2G}D_L\gg1$ which means
+\begin{align}
+\det\Gamma\propto(\frac{G'}{G})^4D_L^2\rho^2.
+\end{align}
+That is to say in order to get the constraint of the the variation of the gravitational constant $\frac{G'}{G}$ to order $10^{-7-n}$/sec $\sim10^{-n}$/yr we need $D_L\rho$ improves $n$ orders compared to current detection state. Till we approach $\frac{G'}{2G}D_L\sim1$, we will have
+\begin{align}
+\det\Gamma\propto(\frac{G'}{G})^2\rho^2.
+\end{align}
+Then only $\rho$ improvement can improve more the constraint of the the variation of the gravitational constant $\frac{G'}{G}$.
+
+If we have gotten the information of $D_L$ independent of the gravitational wave detection, we need only consider Fisher matrix component $\Gamma_{(G'/G)(G'/G)}$ which is about
+\begin{align}
+\Gamma_{(G'/G)(G'/G)}&=D_L^2[\rho^2+4(\frac{G'}{G})^2\int(\frac{13}{8\pi f})^2\frac{|h_0|^2}{S_N}df]\nonumber\\
+&\approx D_L^2\rho^2[1+4(\frac{G'}{G})^2(\frac{13}{8\pi f_{\rm GW}})^2],\label{eq5}
+\end{align}
+where $f_{\rm GW}$ is the characteristic frequency of the detected gravitational wave. For LVK data we have $f_{\rm GW}\sim100$Hz. Current accuracy of $\frac{G'}{G}$ solely based on amplitude correction is about $|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}. The second term of (\ref{eq5}), which corresponds to the phase correction of the variation of the gravitational constant, is about $10^{-32}$ which can be safely neglected. This explains why we can not see the improvement of the phase correction in Fig.~\ref{fig1}. Based on current accuracy of $|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}, if only $f_{\rm GW}<10^{-14}$Hz we need consider the phase correction, otherwise we can safely ignore the phase correction in the gravitational wave data analysis.
+
+\section{Conclusion and discussion}
+The nature of the gravitational constant is very important to fundamental physics. In standard general relativity theory the gravitational constant is the coupling constant between gravitational field and matters. In stead, the self interaction of gravitational field is independent of the gravitational constant. If the gravitational constant varies, the situation will change. We have investigated the effects of the variation of the gravitational constant on the gravitational waveform before \cite{An2023,SUN2024138350}.
+
+If ones take the varying gravitational constant as a pre-fixed field on the spacetime, the variation of the gravitational constant will affect both the amplitude and the phase of the gravitational waveform. The amplitude correction is as big as $O(\frac{G'}{G})$ and the phase correction is as big as $O((\frac{G'}{G})^2)$. Since the gravitational wave detection is more sensitive to the phase than to the amplitude, it is still interesting to investigate the effect of phase correction based on LVK data even the phase correction is second order respect to the variation of $G$. We have done such investigation in the current paper.
+
+Because the amplitude correction completely degenerates with the gravitational wave source luminosity, the amplitude correction alone can not be used to constraint the variation of the gravitational constant. After we take the phase correction into consideration, such degeneracy is broken. So we firstly use binary black hole gravitational wave event to constraint the variation of the gravitational constant. We find that the resulted constraint is looser than $\frac{G'}{G}\sim10^{-7}$/yr.
+
+We have also investigated GW170817 which admits electromagnetic counterpart. The information about luminosity is taken as a priori distribution. Then we get roughly the same posterior distribution with and without phase correction. And the resulted constraint of the variation of the gravitational constant is consistent to the result we got in \cite{An2023,SUN2024138350}.
+
+Our LVK data analysis indicates that the phase correction introduced by the variation of the gravitational constant can be neglected. Ones can understand this fact is due to the relative low signal-to-noise ratio of the gravitational wave events. Then it is interesting to ask when should we take the phase correction into consideration. We use Fisher information matrix analysis to answer this question. We find that we need wait $D_L\rho$ improves $n$ orders compared to current detection state then we can use phase correction to get constraint $10^{-n}$/yr, if no extra information about luminosity is available. For events the luminosity is known based on such as electromagnetic counterparts, the phase correction can almost always ignorable.
+
+The final caution is that the conclusion got in the current paper is based on the assumption that the varying gravitational constant is a pre-fixed field on the spacetime. If other viewpoint about effective gravitational constant is taken, say \cite{PhysRevD.81.064018,WANG2022137416}, the effect of the varying gravitational constant during the gravitation wave generation stage is important. Then constraint result based on LVK data will change.
+\section*{Acknowledgments}
+%|--------------------------------------------------------------------|
+This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of LIGO Laboratory, the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. LIGO Laboratory and Advanced LIGO are funded by the United States National Science Foundation (NSF) as well as the Science and Technology Facilities Council (STFC) of the United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany for support of the construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for Advanced LIGO was provided by the Australian Research Council. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale di Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain. KAGRA is supported by Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan Society for the Promotion of Science (JSPS) in Japan; National Research Foundation (NRF) and Ministry of Science and ICT (MSIT) in Korea; Academia Sinica (AS) and National Science and Technology Council (NSTC) in Taiwan.
+
+This work was supported in part by the National Key Research and Development Program of China Grant No. 2021YFC2203001 and in part by the NSFC (No.~12475046, No.~12021003 and No.~12005016). Z. Cao was supported by ``the Fundamental Research Funds for the Central Universities".
+%|--------------------------------------------------------------------|
+\bibliography{refs}
+
+
+\end{document}
