@@ -78,53 +78,57 @@
 
     Since $\tilde{h}_0\propto1/D_L$, for $\tilde{h}_{\text{a}}$,
     \begin{equation}
-        {\partial}_{D_L}\tilde{h}_{\text{a}}=\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\tilde{h}_0,
+        {\partial}_{D_L}\tilde{h}_{\text{a}}=\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\tilde{h}_{\text{a}},
     \end{equation}
     \begin{equation}
-        {\partial}_{G'/G}\tilde{h}_{\text{a}}=\frac{D_{L}}{2}\tilde{h}_0,
+        {\partial}_{G'/G}\tilde{h}_{\text{a}}=\frac{D_{L}}{2}\tilde{h}_{\text{a}},
     \end{equation}
     and
     \begin{equation}
-        \Gamma_{\text{a},D_LD_L}=4\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)^2\int\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \Gamma_{\text{a},D_LD_L}=4\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)^2\int\frac{|\tilde{h}_{\text{a}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     \begin{equation}
-        \Gamma_{\text{a},D_L(G'/G)}=4\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\frac{D_{L}}{2}\int\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \Gamma_{\text{a},D_L(G'/G)}=4\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\frac{D_{L}}{2}\int\frac{|\tilde{h}_{\text{a}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     \begin{equation}
-        \Gamma_{\text{a},(G'/G)(G'/G)}=4\left(\frac{D_{L}}{2}\right)^2\int\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f.
+        \Gamma_{\text{a},(G'/G)(G'/G)}=4\left(\frac{D_{L}}{2}\right)^2\int\frac{|\tilde{h}_{\text{a}}(f)|^2}{S_{N}(f)}\,\d f.
     \end{equation}
     For $\tilde{h}_{\text{a}}$, the optimal value of the signal-to-noise ratio $\rho_{\text{a}}$ satisfies
     \begin{equation}
-        \rho_{\text{a}}^2=4\int\frac{|\tilde{h}_{\text{a}}(f)|^2}{S_{N}(f)}\,\d f=4\,e^{\left(\frac{G'}{G}\right)D_L}\int\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \rho_{\text{a}}^2=4\int\frac{|\tilde{h}_{\text{a}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     and it is easy to find that all of $\Gamma_{\text{a},D_LD_L}$, $\Gamma_{\text{a},D_L(G'/G)}$, and $\Gamma_{\text{a},(G'/G)(G'/G)}$ are proportional to $\rho_{\text{a}}^2$.
 
     For $\tilde{h}_{\text{a\&{}p}}$,
     \begin{equation}
-        {\partial}_{D_L}\tilde{h}_{\text{a\&{}p}}={\partial}_{D_L}\tilde{h}_{\text{a}}+\left[- \frac{i (3/4)(G'/G)^{2} }{4 \pi f}\right]\tilde{h}_0,
+        {\partial}_{D_L}\tilde{h}_{\text{a\&{}p}}=\left(\frac{G'/G}{2} - \frac{1}{D_{L}}\right)\tilde{h}_{\text{a\&{}p}}+\left[- \frac{i (3/4)(G'/G)^{2} }{4 \pi f}\right]\tilde{h}_{\text{a\&{}p}},
     \end{equation}
     \begin{equation}
-        {\partial}_{G'/G}\tilde{h}_{\text{a\&{}p}}={\partial}_{G'/G}\tilde{h}_{\text{a}}+\left[- \frac{i (3/4)(G'/G)D_L }{2 \pi f}\right]\tilde{h}_0,
+        {\partial}_{G'/G}\tilde{h}_{\text{a\&{}p}}=\frac{D_{L}}{2}\tilde{h}_{\text{a\&{}p}}+\left[- \frac{i (3/4)(G'/G)D_L }{2 \pi f}\right]\tilde{h}_{\text{a\&{}p}},
     \end{equation}
     and
     \begin{equation}
-        \Gamma_{\text{a\&{}p},D_LD_L}=\Gamma_{\text{a},D_LD_L}+4\int\left[\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\right]^2\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \Gamma_{\text{a\&{}p},D_LD_L}=\Gamma_{\text{a},D_LD_L}+4\int\left[\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\right]^2\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     \begin{equation}
-        \Gamma_{\text{a\&{}p},D_L(G'/G)}=\Gamma_{\text{a},D_L(G'/G)}+4\int\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\frac{ (3/4)(G'/G)D_L }{2 \pi f}\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \Gamma_{\text{a\&{}p},D_L(G'/G)}=\Gamma_{\text{a},D_L(G'/G)}+4\int\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\frac{ (3/4)(G'/G)D_L }{2 \pi f}\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     \begin{equation}
-        \Gamma_{\text{a\&{}p},(G'/G)(G'/G)}=\Gamma_{\text{a},(G'/G)(G'/G)}+4\int\left[\frac{ (3/4)(G'/G)D_L }{2 \pi f}\right]^2\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f.
+        \Gamma_{\text{a\&{}p},(G'/G)(G'/G)}=\Gamma_{\text{a},(G'/G)(G'/G)}+4\int\left[\frac{ (3/4)(G'/G)D_L }{2 \pi f}\right]^2\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f,
+    \end{equation}
+    because
+    \begin{equation}
+        \rho_{\text{a\&{}p}}^2=4\int\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f=\rho_{\text{a}}^2,
     \end{equation}
     We define changes of the Fisher information matrix provided by the phase modification to be
     \begin{equation}
-        \Gamma_{\text{p},D_LD_L}=4\int\left[\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\right]^2\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \Gamma_{\text{p},D_LD_L}=4\int\left[\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\right]^2\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     \begin{equation}
-        \Gamma_{\text{p},D_L(G'/G)}=4\int\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\frac{ (3/4)(G'/G)D_L }{2 \pi f}\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f,
+        \Gamma_{\text{p},D_L(G'/G)}=4\int\frac{ (3/4)(G'/G)^{2} }{4 \pi f}\frac{ (3/4)(G'/G)D_L }{2 \pi f}\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f,
     \end{equation}
     \begin{equation}
-        \Gamma_{\text{p},(G'/G)(G'/G)}=4\int\left[\frac{ (3/4)(G'/G)D_L }{2 \pi f}\right]^2\frac{|\tilde{h}_0(f)|^2}{S_{N}(f)}\,\d f.
+        \Gamma_{\text{p},(G'/G)(G'/G)}=4\int\left[\frac{ (3/4)(G'/G)D_L }{2 \pi f}\right]^2\frac{|\tilde{h}_{\text{a\&{}p}}(f)|^2}{S_{N}(f)}\,\d f.
     \end{equation}
 
     If $|\Gamma_{\text{p},D_LD_L}|\sim|\Gamma_{\text{a},D_LD_L}|$, $|\Gamma_{\text{p},D_L(G'/G)}|\sim|\Gamma_{\text{a},D_L(G'/G)}|$, and $|\Gamma_{\text{p},(G'/G)(G'/G)}|\sim|\Gamma_{\text{a},(G'/G)(G'/G)}|$, there should be
