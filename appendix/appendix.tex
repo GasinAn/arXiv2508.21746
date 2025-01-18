@@ -1,5 +1,5 @@
 \def\documentclassname{ctexart}
-\documentclass[a1paper,12pt,fontset=fandol]{\documentclassname}
+\documentclass[a2paper,12pt,fontset=fandol]{\documentclassname}
 \catcode`\。=\active
 \newcommand{。}{．}
 \usepackage{amsmath}
@@ -20,7 +20,7 @@
 \usepackage{ulem}
 \usepackage{verbatim}
 %\syntaxonly
-\geometry{a1paper}
+\geometry{a2paper}
 \allowdisplaybreaks
 \normalem
 \hypersetup{
@@ -86,6 +86,7 @@ We have
 \begin{equation}
     \left(p\mid q\right)=4\int_0^\infty\frac{\Re(p)\Re(q)+\Im(p)\Im(q)}{S_N}df
 \end{equation}
+\begin{comment}
 To the order of $O(\frac{G'}{G})$,
 \begin{equation}
     \Gamma_{(G'/G)(G'/G)}=4\int_0^\infty\frac{\left[\frac{1}{2}D_L\right]^2\left[1+\frac{G'}{G}D_L\right]
@@ -103,24 +104,23 @@ To the order of $O(\frac{G'}{G})$,
 \begin{equation}
     \Gamma_{D_L\theta_j}=4\int_0^\infty\frac{\left[-\frac{1}{D_L}\right]\left\{\Re(\xi_j)\left[1+\frac{1}{2}\frac{G'}{G}D_L\right]\right\}\left|\tilde{h}_0\right|^2}{S_N}df
 \end{equation}
-\begin{comment}
+\end{comment}
 \begin{equation}
-    \Gamma_{(G'/G)(G'/G)}=\int_0^\infty\frac{\left[D_L^2+O\left(\left(\frac{G'}{G}\right)^2\right)\right]
+    \Gamma_{(G'/G)(G'/G)}=\int_0^\infty\frac{\left[D_L^2+4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\right]
     \left|\tilde{h}\right|^2}{S_N}df
 \end{equation}
 \begin{equation}
-    \Gamma_{(G'/G)D_L}=\int_0^\infty\frac{\left[-2+\frac{G'}{G}D_L+O\left(\left(\frac{G'}{G}\right)^2\right)\right]\left|\tilde{h}\right|^2}{S_N}df
+    \Gamma_{(G'/G)D_L}=\int_0^\infty\frac{\left[-2+\frac{G'}{G}D_L+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\left|\tilde{h}\right|^2}{S_N}df
 \end{equation}
 \begin{equation}
     \Gamma_{(G'/G)\theta_j}=\int_0^\infty\frac{\left[2\Re(\xi_j)D_L-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df
 \end{equation}
 \begin{equation}
-    \Gamma_{D_LD_L}=\int_0^\infty\frac{\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}+O\left(\left(\frac{G'}{G}\right)^2\right)\right]\left|\tilde{h}\right|^2}{S_N}df
+    \Gamma_{D_LD_L}=\int_0^\infty\frac{\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}+\left(\frac{G'}{G}\right)^2+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\left|\tilde{h}\right|^2}{S_N}df
 \end{equation}
 \begin{equation}
-    \Gamma_{D_L\theta_j}=\int_0^\infty\frac{\left[-4\Re(\xi_j)\frac{1}{D_L}+2\Re(\xi_j)\frac{G'}{G}\right]\left|\tilde{h}\right|^2}{S_N}df
+    \Gamma_{D_L\theta_j}=\int_0^\infty\frac{\left[-4\Re(\xi_j)\frac{1}{D_L}+2\Re(\xi_j)\frac{G'}{G}-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df
 \end{equation}
-\end{comment}
 \subsection{$D_L$ is unknown}
 \begin{equation}
     \Gamma=\begin{bmatrix}
@@ -143,7 +143,117 @@ Make $\Theta_1=G'/G$, $\Theta_2=D_L$,
     (E^{-1})_{ij}=\Gamma_{\Theta_i\Theta_j}+\sum_{k,l}(D^{-1})_{kl}\Gamma_{\Theta_i\theta_k}\Gamma_{\Theta_j\theta_l}
 \end{equation}
 \begin{equation}
-    \sigma^2_{G'/G}=\frac{(E^{-1})_{22}}{(E^{-1})_{11}(E^{-1})_{22}-(E^{-1})_{12}^2}
+    \sigma^2_{G'/G}=\frac{(E^{-1})_{22}}{\left|E^{-1}\right|}
+\end{equation}
+Use superscript $0$, $1$ and $2$ to denote $e^{\left(\frac{G'}{G}\right)D_L}O\left(1\right)$ part, $e^{\left(\frac{G'}{G}\right)D_L}O\left(\frac{G'}{G}\right)$ part and $e^{\left(\frac{G'}{G}\right)D_L}O\left(\left(\frac{G'}{G}\right)^2\right)$ part respectively,
+\begin{equation}
+    (E^{-1})_{ij}^0=\Gamma_{\Theta_i\Theta_j}^0+\sum_{k,l}(D^{-1})_{kl}\Gamma_{\Theta_i\theta_k}^0\Gamma_{\Theta_j\theta_l}^0
+\end{equation}
+\begin{equation}
+    (E^{-1})_{ij}^1=\Gamma_{\Theta_i\Theta_j}^1+\sum_{k,l}(D^{-1})_{kl}\left(\Gamma_{\Theta_i\theta_k}^0\Gamma_{\Theta_j\theta_l}^1+\Gamma_{\Theta_i\theta_k}^1\Gamma_{\Theta_j\theta_l}^0\right)
+\end{equation}
+\begin{equation}
+    (E^{-1})_{ij}^2=\Gamma_{\Theta_i\Theta_j}^2+\sum_{k,l}(D^{-1})_{kl}\left(\Gamma_{\Theta_i\theta_k}^0\Gamma_{\Theta_j\theta_l}^2+\Gamma_{\Theta_i\theta_k}^1\Gamma_{\Theta_j\theta_l}^1+\Gamma_{\Theta_i\theta_k}^2\Gamma_{\Theta_j\theta_l}^0\right)
+\end{equation}
+\begin{equation}
+    \left|E^{-1}\right|^0=(E^{-1})_{11}^0(E^{-1})_{22}^0-{(E^{-1})_{12}^0}^2
+\end{equation}
+\begin{equation}
+    \left|E^{-1}\right|^1=(E^{-1})_{11}^0(E^{-1})_{22}^1+(E^{-1})_{11}^1(E^{-1})_{22}^0-2(E^{-1})_{12}^0(E^{-1})_{12}^1
+\end{equation}
+\begin{equation}
+    \left|E^{-1}\right|^2=(E^{-1})_{11}^0(E^{-1})_{22}^2+(E^{-1})_{11}^1(E^{-1})_{22}^1+(E^{-1})_{11}^2(E^{-1})_{22}^0-2(E^{-1})_{12}^0(E^{-1})_{12}^2-{(E^{-1})_{12}^1}^2
+\end{equation}
+\begin{equation}
+    (E^{-1})^0=(E^{-1})_{11}^0
+    \begin{bmatrix}
+    1&-(2/D_L^2)\\
+    -(2/D_L^2)&(4/D_L^4)\\
+    \end{bmatrix}
+\end{equation}
+\begin{equation}
+    (E^{-1})_{11}^0=D_L^2\left(\int_0^\infty\frac{
+    \left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\left|\tilde{h}\right|^2}{S_N}df\right)
+\end{equation}
+\begin{equation}
+    (E^{-1})_{11}^1=2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df
+\end{equation}
+\begin{equation}
+    (E^{-1})_{12}^1=\int_0^\infty\frac{\frac{G'}{G}D_L\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left(\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\right)
+\end{equation}
+\begin{equation}
+    (E^{-1})_{22}^1=\int_0^\infty\frac{-4\frac{G'}{G}\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df+2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{-4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df
+\end{equation}
+\begin{equation}
+    (E^{-1})_{11}^2=\int_0^\infty\frac{4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df
+\end{equation}
+\begin{equation}
+    (E^{-1})_{12}^2=\sum_{i,j}(D^{-1})_{ij}\left(\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\right)
+\end{equation}
+\begin{equation}
+    (E^{-1})_{22}^2=\int_0^\infty\frac{\left(\frac{G'}{G}\right)^2\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left(2\int_0^\infty\frac{-4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{2\Re(\xi_i)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\right)
+\end{equation}
+\begin{equation}
+    \left|E^{-1}\right|^0=0
+\end{equation}
+\begin{equation}
+    \left|E^{-1}\right|^1=0
+\end{equation}
+\begin{equation}
+    \left|E^{-1}\right|^2\propto e^{\left(\frac{G'}{G}\right)D_L}\left(\frac{G'}{G}\right)^2\frac{1}{D_L^4}
+\end{equation}
+\begin{equation}
+    (E^{-1})_{22}^0e^{\left(\frac{G'}{G}\right)D_L}\frac{1}{D_L^4}
+\end{equation}
+\begin{equation}
+    \sigma^2_{G'/G}\propto\left(\frac{G'}{G}\right)^2
+\end{equation}
+\subsection{$D_L$ is known}
+\begin{equation}
+    \Gamma=\begin{bmatrix}
+        \Gamma_{(G'/G)(G'/G)}&\Gamma_{(G'/G)\theta_j}\\
+        \Gamma_{\theta_i(G'/G)}&\Gamma_{\theta_i\theta_j}
+    \end{bmatrix}
+\end{equation}
+\begin{equation}
+    \Gamma=\begin{bmatrix}
+        \Gamma_{(G'/G)(G'/G)}&x^{\text{T}}\\
+        x&D
+    \end{bmatrix}
+\end{equation}
+\begin{equation}
+    \sigma^2_{G'/G}=\frac{1}{\Gamma_{(G'/G)(G'/G)}-x^{\text{T}}D^{-1}x}
+\end{equation}
+\begin{equation}
+    \sigma^2_{G'/G}=\frac{1}{\Gamma_{(G'/G)(G'/G)}-\sum_{i,j}(D^{-1})_{ij}\Gamma_{(G'/G)\theta_i}\Gamma_{(G'/G)\theta_j}}
+\end{equation}
+\end{document}
+
+\begin{align*}
+    (E^{-1})_{11}&=\int_0^\infty\frac{\left[D_L^2+O\left(\left(\frac{G'}{G}\right)^2\right)\right]\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\left[2\Re(\xi_i)D_L-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\left[2\Re(\xi_j)D_L-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df\\
+    &=\int_0^\infty\frac{D_L^2\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left\{\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)D_L\left|\tilde{h}\right|^2}{S_N}df-2\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\right\}+\dots\\
+\end{align*}
+\begin{align*}
+    (E^{-1})_{12}&=\int_0^\infty\frac{\left[-2+\frac{G'}{G}D_L+O\left(\left(\frac{G'}{G}\right)^2\right)\right]\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\left[2\Re(\xi_i)D_L-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\left[-4\Re(\xi_j)\frac{1}{D_L}+2\Re(\xi_j)\frac{G'}{G}\right]\left|\tilde{h}\right|^2}{S_N}df\\
+    &=\int_0^\infty\frac{\left[-2+\frac{G'}{G}D_L\right]\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left\{-\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df-\int_0^\infty\frac{4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\right\}+\dots\\
+\end{align*}
+\begin{align*}
+    (E^{-1})_{22}&=\int_0^\infty\frac{\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}+O\left(\left(\frac{G'}{G}\right)^2\right)\right]\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\left[-4\Re(\xi_i)\frac{1}{D_L}+2\Re(\xi_i)\frac{G'}{G}\right]\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\left[-4\Re(\xi_j)\frac{1}{D_L}+2\Re(\xi_j)\frac{G'}{G}\right]\left|\tilde{h}\right|^2}{S_N}df\\
+    &=\int_0^\infty\frac{\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}\right]\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left\{\int_0^\infty\frac{4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df-2\int_0^\infty\frac{4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\right\}+\dots\\
+\end{align*}
+\begin{align*}
+    \left|E^{-1}\right|&=-\left(\int_0^\infty\frac{D_L^2\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)D_L\left|\tilde{h}\right|^2}{S_N}df\right)\left(2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\right)\\
+    &-\left(\int_0^\infty\frac{\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}\right]\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\right)\left(2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\right)\\
+    &-2\left(\int_0^\infty\frac{\left[-2+\frac{G'}{G}D_L\right]\left|\tilde{h}\right|^2}{S_N}df-\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\right)\left(\sum_{i,j}(D^{-1})_{ij}\left\{\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df-\int_0^\infty\frac{4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\right\}\right)
+\end{align*}
+\begin{align*}
+    \left|E^{-1}\right|=-128\left(\int_0^\infty\frac{\left|\tilde{h}\right|^2}{S_N}df\right)\left(\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\Im(\xi_j)\frac{G'}{G}\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\right)-512\left(\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\Re(\xi_j)\left|\tilde{h}\right|^2}{S_N}df\right)\left(\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\Im(\xi_j)\frac{G'}{G}\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\right)
+\end{align*}
+\begin{equation}
+    \frac{1}{D_L^2}\left(4\int_0^\infty\frac{\left|\tilde{h}\right|^2}{S_N}df+16\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{4\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{4\Re(\xi_j)\left|\tilde{h}\right|^2}{S_N}df\right)
+\end{equation}
+\begin{equation}
+    -32\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{\Im(\xi_j)\frac{G'}{G}\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df
 \end{equation}
 \begin{align*}
     (E^{-1})_{11}
@@ -212,26 +322,6 @@ Make $\Theta_1=G'/G$, $\Theta_2=D_L$,
     &-4\left[\int_0^\infty\frac{\left|\tilde{h}_0\right|^2}{S_N}df+4\sum_{k,l}(D^{-1})_{kl}\left(\int_0^\infty\frac{\Re(\xi_k)\left|\tilde{h}_0\right|^2}{S_N}df\right)\left(\int_0^\infty\frac{\Re(\xi_l)\left|\tilde{h}_0\right|^2}{S_N}df\right)\right]\\
     &\cdot\left[\frac{G'}{G}D_L\right]\left[\int_0^\infty\frac{\left|\tilde{h}_0\right|^2}{S_N}df+4\sum_{k,l}(D^{-1})_{kl}\left(\int_0^\infty\frac{\Re(\xi_k)\left|\tilde{h}_0\right|^2}{S_N}df\right)\left(\int_0^\infty\frac{\Re(\xi_l)\left|\tilde{h}_0\right|^2}{S_N}df\right)\right]\\
 \end{align*}
-\subsection{$D_L$ is known}
-\begin{equation}
-    \Gamma=\begin{bmatrix}
-        \Gamma_{(G'/G)(G'/G)}&\Gamma_{(G'/G)\theta_j}\\
-        \Gamma_{\theta_i(G'/G)}&\Gamma_{\theta_i\theta_j}
-    \end{bmatrix}
-\end{equation}
-\begin{equation}
-    \Gamma=\begin{bmatrix}
-        \Gamma_{(G'/G)(G'/G)}&x^{\text{T}}\\
-        x&D
-    \end{bmatrix}
-\end{equation}
-\begin{equation}
-    \sigma^2_{G'/G}=\frac{1}{\Gamma_{(G'/G)(G'/G)}-x^{\text{T}}D^{-1}x}
-\end{equation}
-\begin{equation}
-    \sigma^2_{G'/G}=\frac{1}{\Gamma_{(G'/G)(G'/G)}-\sum_{i,j}(D^{-1})_{ij}\Gamma_{(G'/G)\theta_i}\Gamma_{(G'/G)\theta_j}}
-\end{equation}
-\end{document}
 \subsection{}
 \begin{equation}
     \Gamma_{\theta_i\theta_j}=\left(\partial_{\theta_i}\tilde{h}|\partial_{\theta_j}\tilde{h}\right)
