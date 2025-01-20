@@ -1,5 +1,5 @@
 \def\documentclassname{ctexart}
-\documentclass[a2paper,12pt,fontset=fandol]{\documentclassname}
+\documentclass[a3paper,12pt,fontset=fandol]{\documentclassname}
 \catcode`\。=\active
 \newcommand{。}{．}
 \usepackage{amsmath}
@@ -20,7 +20,7 @@
 \usepackage{ulem}
 \usepackage{verbatim}
 %\syntaxonly
-\geometry{a2paper}
+\geometry{a3paper}
 \allowdisplaybreaks
 \normalem
 \hypersetup{
@@ -86,127 +86,139 @@ We have
 \begin{equation}
     \left(p\mid q\right)=4\int_0^\infty\frac{\Re(p)\Re(q)+\Im(p)\Im(q)}{S_N}df
 \end{equation}
-\begin{comment}
-To the order of $O(\frac{G'}{G})$,
 \begin{equation}
-    \Gamma_{(G'/G)(G'/G)}=4\int_0^\infty\frac{\left[\frac{1}{2}D_L\right]^2\left[1+\frac{G'}{G}D_L\right]
-    \left|\tilde{h}_0\right|^2}{S_N}df
+    \tilde{h}_0=\frac{1}{D_L}\zeta_0
 \end{equation}
 \begin{equation}
-    \Gamma_{(G'/G)D_L}=4\int_0^\infty\frac{\left[-\frac{1}{2}\right]\left[1+\frac{1}{2}\frac{G'}{G}D_L\right]\left|\tilde{h}_0\right|^2}{S_N}df
+    S_N=N^2{S_N}_0
 \end{equation}
 \begin{equation}
-    \Gamma_{(G'/G)\theta_j}=4\int_0^\infty\frac{\left[\frac{1}{2}D_L\right]\left\{\Re(\xi_j)\left[1+\frac{G'}{G}D_L\right]-\Im(\xi_j)\left[\frac{G'}{G}\frac{3}{4\pi f}\right]\right\}\left|\tilde{h}_0\right|^2}{S_N}df
+    \Gamma_{\theta_i\theta_j}=\frac{e^{\left(\frac{G'}{G}\right)D_L}}{D_L^2N^2}\gamma_{\theta_i\theta_j}
 \end{equation}
 \begin{equation}
-    \Gamma_{D_LD_L}=4\int_0^\infty\frac{\left[\frac{1}{D_L}\right]^2\left|\tilde{h}_0\right|^2}{S_N}df
+    \gamma_{(G'/G)(G'/G)}=\int_0^\infty\left[D_L^2+4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\right]\frac{
+    \left|\zeta_0\right|^2}{{S_N}_0}df
 \end{equation}
 \begin{equation}
-    \Gamma_{D_L\theta_j}=4\int_0^\infty\frac{\left[-\frac{1}{D_L}\right]\left\{\Re(\xi_j)\left[1+\frac{1}{2}\frac{G'}{G}D_L\right]\right\}\left|\tilde{h}_0\right|^2}{S_N}df
-\end{equation}
-\end{comment}
-\begin{equation}
-    \Gamma_{(G'/G)(G'/G)}=\int_0^\infty\frac{\left[D_L^2+4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\right]
-    \left|\tilde{h}\right|^2}{S_N}df
+    \gamma_{(G'/G)D_L}=\int_0^\infty\left[-2+\frac{G'}{G}D_L+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}_0}df
 \end{equation}
 \begin{equation}
-    \Gamma_{(G'/G)D_L}=\int_0^\infty\frac{\left[-2+\frac{G'}{G}D_L+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\left|\tilde{h}\right|^2}{S_N}df
+    \gamma_{(G'/G)\theta_j}=\int_0^\infty\left[2\Re(\xi_j)D_L-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}_0}df
 \end{equation}
 \begin{equation}
-    \Gamma_{(G'/G)\theta_j}=\int_0^\infty\frac{\left[2\Re(\xi_j)D_L-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df
+    \gamma_{D_LD_L}=\int_0^\infty\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}+\left(\frac{G'}{G}\right)^2+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}_0}df
 \end{equation}
 \begin{equation}
-    \Gamma_{D_LD_L}=\int_0^\infty\frac{\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}+\left(\frac{G'}{G}\right)^2+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\left|\tilde{h}\right|^2}{S_N}df
-\end{equation}
-\begin{equation}
-    \Gamma_{D_L\theta_j}=\int_0^\infty\frac{\left[-4\Re(\xi_j)\frac{1}{D_L}+2\Re(\xi_j)\frac{G'}{G}-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\right]\left|\tilde{h}\right|^2}{S_N}df
+    \gamma_{D_L\theta_j}=\int_0^\infty\left[-4\Re(\xi_j)\frac{1}{D_L}+2\Re(\xi_j)\frac{G'}{G}-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}_0}df
 \end{equation}
 \subsection{$D_L$ is unknown}
 \begin{equation}
-    \Gamma=\begin{bmatrix}
-        \Gamma_{(G'/G)(G'/G)}&\Gamma_{(G'/G)D_L}&\Gamma_{(G'/G)\theta_j}\\
-        \Gamma_{D_L(G'/G)}&\Gamma_{D_LD_L}&\Gamma_{D_L\theta_j}\\
-        \Gamma_{\theta_i(G'/G)}&\Gamma_{\theta_iD_L}&\Gamma_{\theta_i\theta_j}
+    \gamma=\begin{bmatrix}
+        \gamma_{(G'/G)(G'/G)}&\gamma_{(G'/G)D_L}&\gamma_{(G'/G)\theta_j}\\
+        \gamma_{D_L(G'/G)}&\gamma_{D_LD_L}&\gamma_{D_L\theta_j}\\
+        \gamma_{\theta_i(G'/G)}&\gamma_{\theta_iD_L}&\gamma_{\theta_i\theta_j}
     \end{bmatrix}
 \end{equation}
 Make $\Theta_1=G'/G$, $\Theta_2=D_L$,
 \begin{equation}
-    D_{ij}=\Gamma_{\theta_i\theta_j}
+    D_{ij}=\gamma_{\theta_i\theta_j}
 \end{equation}
 \begin{equation}
-    E=\begin{bmatrix}
+    \frac{D_L^2N^2}{e^{\left(\frac{G'}{G}\right)D_L}}E=\begin{bmatrix}
         \sigma^2_{G'/G}&\text{cov}(G'/G\mid D_L)\\
         \text{cov}(G'/G\mid D_L)&\sigma^2_{D_L}
     \end{bmatrix}
 \end{equation}
 \begin{equation}
-    (E^{-1})_{ij}=\Gamma_{\Theta_i\Theta_j}+\sum_{k,l}(D^{-1})_{kl}\Gamma_{\Theta_i\theta_k}\Gamma_{\Theta_j\theta_l}
+    (E^{-1})_{ij}=\gamma_{\Theta_i\Theta_j}+\sum_{k,l}(D^{-1})_{kl}\gamma_{\Theta_i\theta_k}\gamma_{\Theta_j\theta_l}
 \end{equation}
 \begin{equation}
-    \sigma^2_{G'/G}=\frac{(E^{-1})_{22}}{\left|E^{-1}\right|}
+    \sigma^2_{G'/G}=\frac{D_L^2N^2}{e^{\left(\frac{G'}{G}\right)D_L}}\frac{(E^{-1})_{22}}{\left|E^{-1}\right|}
 \end{equation}
-Use superscript $0$, $1$ and $2$ to denote $e^{\left(\frac{G'}{G}\right)D_L}O\left(1\right)$ part, $e^{\left(\frac{G'}{G}\right)D_L}O\left(\frac{G'}{G}\right)$ part and $e^{\left(\frac{G'}{G}\right)D_L}O\left(\left(\frac{G'}{G}\right)^2\right)$ part respectively,
+Use superscript $(0)$, $(1)$ and $(2)$ to denote $O\left(1\right)$ part, $O\left(\frac{G'}{G}\right)$ part and $O\left(\left(\frac{G'}{G}\right)^2\right)$ part respectively,
 \begin{equation}
-    (E^{-1})_{ij}^0=\Gamma_{\Theta_i\Theta_j}^0+\sum_{k,l}(D^{-1})_{kl}\Gamma_{\Theta_i\theta_k}^0\Gamma_{\Theta_j\theta_l}^0
-\end{equation}
-\begin{equation}
-    (E^{-1})_{ij}^1=\Gamma_{\Theta_i\Theta_j}^1+\sum_{k,l}(D^{-1})_{kl}\left(\Gamma_{\Theta_i\theta_k}^0\Gamma_{\Theta_j\theta_l}^1+\Gamma_{\Theta_i\theta_k}^1\Gamma_{\Theta_j\theta_l}^0\right)
+    (E^{-1})_{ij}^{(0)}=\Gamma_{\Theta_i\Theta_j}^{(0)}+\sum_{k,l}(D^{-1})_{kl}\Gamma_{\Theta_i\theta_k}^{(0)}\Gamma_{\Theta_j\theta_l}^{(0)}
 \end{equation}
 \begin{equation}
-    (E^{-1})_{ij}^2=\Gamma_{\Theta_i\Theta_j}^2+\sum_{k,l}(D^{-1})_{kl}\left(\Gamma_{\Theta_i\theta_k}^0\Gamma_{\Theta_j\theta_l}^2+\Gamma_{\Theta_i\theta_k}^1\Gamma_{\Theta_j\theta_l}^1+\Gamma_{\Theta_i\theta_k}^2\Gamma_{\Theta_j\theta_l}^0\right)
+    (E^{-1})_{ij}^{(1)}=\Gamma_{\Theta_i\Theta_j}^{(1)}+\sum_{k,l}(D^{-1})_{kl}\left(\Gamma_{\Theta_i\theta_k}^{(0)}\Gamma_{\Theta_j\theta_l}^{(1)}+\Gamma_{\Theta_i\theta_k}^{(1)}\Gamma_{\Theta_j\theta_l}^{(0)}\right)
 \end{equation}
 \begin{equation}
-    \left|E^{-1}\right|^0=(E^{-1})_{11}^0(E^{-1})_{22}^0-{(E^{-1})_{12}^0}^2
+    (E^{-1})_{ij}^{(2)}=\Gamma_{\Theta_i\Theta_j}^{(2)}+\sum_{k,l}(D^{-1})_{kl}\left(\Gamma_{\Theta_i\theta_k}^{(0)}\Gamma_{\Theta_j\theta_l}^{(2)}+\Gamma_{\Theta_i\theta_k}^{(1)}\Gamma_{\Theta_j\theta_l}^{(1)}+\Gamma_{\Theta_i\theta_k}^{(2)}\Gamma_{\Theta_j\theta_l}^{(0)}\right)
 \end{equation}
 \begin{equation}
-    \left|E^{-1}\right|^1=(E^{-1})_{11}^0(E^{-1})_{22}^1+(E^{-1})_{11}^1(E^{-1})_{22}^0-2(E^{-1})_{12}^0(E^{-1})_{12}^1
+    \left|E^{-1}\right|^{(0)}=(E^{-1})_{11}^{(0)}(E^{-1})_{22}^{(0)}-{(E^{-1})_{12}^{(0)}}^2
 \end{equation}
 \begin{equation}
-    \left|E^{-1}\right|^2=(E^{-1})_{11}^0(E^{-1})_{22}^2+(E^{-1})_{11}^1(E^{-1})_{22}^1+(E^{-1})_{11}^2(E^{-1})_{22}^0-2(E^{-1})_{12}^0(E^{-1})_{12}^2-{(E^{-1})_{12}^1}^2
+    \left|E^{-1}\right|^{(1)}=(E^{-1})_{11}^{(0)}(E^{-1})_{22}^{(1)}+(E^{-1})_{11}^{(1)}(E^{-1})_{22}^{(0)}-2(E^{-1})_{12}^{(0)}(E^{-1})_{12}^{(1)}
 \end{equation}
 \begin{equation}
-    (E^{-1})^0=(E^{-1})_{11}^0
+    \left|E^{-1}\right|^{(2)}=(E^{-1})_{11}^{(0)}(E^{-1})_{22}^{(2)}+(E^{-1})_{11}^{(1)}(E^{-1})_{22}^{(1)}+(E^{-1})_{11}^{(2)}(E^{-1})_{22}^{(0)}-2(E^{-1})_{12}^{(0)}(E^{-1})_{12}^{(2)}-{(E^{-1})_{12}^{(1)}}^{2}
+\end{equation}
+\begin{equation}
+    (E^{-1})^{(0)}=(E^{-1})_{11}^{(0)}
     \begin{bmatrix}
-    1&-(2/D_L^2)\\
-    -(2/D_L^2)&(4/D_L^4)\\
+    1&-\frac{2}{D_L^2}\\
+    -\frac{2}{D_L^2}&\frac{4}{D_L^4}\\
     \end{bmatrix}
 \end{equation}
 \begin{equation}
-    (E^{-1})_{11}^0=D_L^2\left(\int_0^\infty\frac{
-    \left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\left|\tilde{h}\right|^2}{S_N}df\right)
+    (E^{-1})_{11}^{(0)}=D_L^2\left(\int_0^\infty\frac{\left|\zeta_0\right|^2}{{S_N}_0}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty[2\Re(\xi_i)]\frac{\left|\zeta_0\right|^2}{{S_N}_0}df\int_0^\infty[2\Re(\xi_j)]\frac{\left|\zeta_0\right|^2}{{S_N}_0}df\right)
 \end{equation}
 \begin{equation}
-    (E^{-1})_{11}^1=2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df
+    (E^{-1})^{(1)}=(E^{-1})_{11}^{(0)}
+    \begin{bmatrix}
+        0&\frac{G'}{G}\frac{1}{D_L}\\
+        \frac{G'}{G}\frac{1}{D_L}&-4\frac{G'}{G}\frac{1}{D_L^3}
+    \end{bmatrix}+(E^{-1})_{11}^{(1)}
+    \begin{bmatrix}
+        1&-\frac{1}{D_L^2}\\
+        -\frac{1}{D_L^2}&0
+    \end{bmatrix}
 \end{equation}
 \begin{equation}
-    (E^{-1})_{12}^1=\int_0^\infty\frac{\frac{G'}{G}D_L\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left(\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Re(\xi_j)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\right)
+    (E^{-1})_{11}^{(1)}=2\frac{G'}{G}D_L^2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty[2\Re(\xi_i)]\frac{
+        \left|\zeta_0\right|^2}{{S_N}_0}df\int_0^\infty[-4\Im(\xi_j)\frac{3}{8\pi f}]\frac{
+    \left|\zeta_0\right|^2}{{S_N}_0}df
 \end{equation}
 \begin{equation}
-    (E^{-1})_{22}^1=\int_0^\infty\frac{-4\frac{G'}{G}\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df+2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{-4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df
+    (E^{-1})^{(2)}=(E^{-1})_{11}^{(0)}
+    \begin{bmatrix}
+        0&0\\
+        0&(\frac{G'}{G})^2\frac{1}{D_L^2}
+    \end{bmatrix}+(E^{-1})_{11}^{(1)}
+    \begin{bmatrix}
+        0&\frac{3}{4}\frac{G'}{G}\frac{1}{D_L}\\
+        \frac{3}{4}\frac{G'}{G}\frac{1}{D_L}&-\frac{G'}{G}\frac{1}{D_L^3}
+    \end{bmatrix}+(E^{-1})_{11}^{(2)}
+    \begin{bmatrix}
+        1&0\\
+        0&0
+    \end{bmatrix}
 \end{equation}
 \begin{equation}
-    (E^{-1})_{11}^2=\int_0^\infty\frac{4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\frac{-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df
+    (E^{-1})_{11}^{(2)}=(\frac{G'}{G})^2D_L^2\left[\int_0^\infty[4(\frac{3}{8\pi f})^2]\frac{
+    \left|\zeta_0\right|^2}{{S_N}_0}df+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty[-4\Im(\xi_i)\frac{3}{8\pi f}]\frac{
+    \left|\zeta_0\right|^2}{{S_N}_0}df\int_0^\infty[-4\Im(\xi_j)\frac{3}{8\pi f}]\frac{
+    \left|\zeta_0\right|^2}{{S_N}_0}df\right]
 \end{equation}
 \begin{equation}
-    (E^{-1})_{12}^2=\sum_{i,j}(D^{-1})_{ij}\left(\int_0^\infty\frac{2\Re(\xi_i)D_L\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{-4\Im(\xi_i)\frac{G'}{G}D_L\frac{3}{8\pi f}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\right)
+    \left|E^{-1}\right|^{(0)}=0
 \end{equation}
 \begin{equation}
-    (E^{-1})_{22}^2=\int_0^\infty\frac{\left(\frac{G'}{G}\right)^2\left|\tilde{h}\right|^2}{S_N}df+\sum_{i,j}(D^{-1})_{ij}\left(2\int_0^\infty\frac{-4\Re(\xi_i)\frac{1}{D_L}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{-4\Im(\xi_j)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\left|\tilde{h}\right|^2}{S_N}df+\int_0^\infty\frac{2\Re(\xi_i)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\int_0^\infty\frac{2\Re(\xi_j)\frac{G'}{G}\left|\tilde{h}\right|^2}{S_N}df\right)
+    \left|E^{-1}\right|^{(1)}=0
 \end{equation}
 \begin{equation}
-    \left|E^{-1}\right|^0=0
+    \left|E^{-1}\right|^{(2)}=\frac{1}{D_L^4}[4(E^{-1})_{11}^{(0)}(E^{-1})_{11}^{(2)}-{(E^{-1})_{11}^{(1)}}^2]\propto(\frac{G'}{G})^2
 \end{equation}
 \begin{equation}
-    \left|E^{-1}\right|^1=0
+    (E^{-1})_{22}^{(0)}\propto\frac{1}{D_L^2}
 \end{equation}
 \begin{equation}
-    \left|E^{-1}\right|^2\propto e^{\left(\frac{G'}{G}\right)D_L}\left(\frac{G'}{G}\right)^2\frac{1}{D_L^4}
-\end{equation}
-\begin{equation}
-    (E^{-1})_{22}^0e^{\left(\frac{G'}{G}\right)D_L}\frac{1}{D_L^4}
-\end{equation}
-\begin{equation}
-    \sigma^2_{G'/G}\propto\left(\frac{G'}{G}\right)^2
+    \sigma^2_{G'/G}\propto\frac{N^2}{e^{\left(\frac{G'}{G}\right)D_L}(\frac{G'}{G})^2}
 \end{equation}
 \subsection{$D_L$ is known}
 \begin{equation}
@@ -415,7 +427,7 @@ $z_{1}=r_{1}e^{i\theta_{1}}$, $z_{2}=r_{2}e^{i\theta_{2}}$, $z_{1}\bar{z}_{2}+\b
     \end{bmatrix}
 \end{equation}
 \begin{equation}
-    \det\Gamma_{ij}=\det\Gamma^0_{ij}+\sum_{i,j}\Gamma^1_{ij}A^0_{ij}
+    \det\Gamma_{ij}=\det\Gamma^{(0)}_{ij}+\sum_{i,j}\Gamma^{(1)}_{ij}A^{(0)}_{ij}
 \end{equation}
 \begin{equation}
     \det\Gamma_{ij}=0
@@ -474,12 +486,12 @@ $z_{1}=r_{1}e^{i\theta_{1}}$, $z_{2}=r_{2}e^{i\theta_{2}}$, $z_{1}\bar{z}_{2}+\b
         a&b\\b&c
         \end{smallmatrix}\right|}{a}\right)\int\exp\left\{-\frac{1}{2}\left[a\left(\Delta\theta_n+\frac{b}{a}\right)^2\right]\right\}\,d(\Delta\theta_n)\\
         &\propto\exp\left(-\frac{1}{2}\frac{\left|\begin{smallmatrix}
-            a&b\\b&c
-            \end{smallmatrix}\right|}{a}\right)\\
+    a&b\\b&c
+    \end{smallmatrix}\right|}{a}\right)\\
         &=\exp\left[-\frac{1}{2}\frac{\left(\sum_{i=1}^{n-1}\sum_{j=1}^{n-1}\Gamma_{ij}\Delta\theta_i\Delta\theta_j\right)\Gamma_{nn}-\left(\sum_{j=1}^{n-1}\Gamma_{nj}\Delta\theta_j\right)^2}{\Gamma_{nn}}\right]\\
         &=\exp\left(-\frac{1}{2}\sum_{i=1}^{n-1}\sum_{j=1}^{n-1}\frac{\left|\begin{smallmatrix}
-            \Gamma_{ij}&\Gamma_{in}\\\Gamma_{nj}&\Gamma_{nn}
-            \end{smallmatrix}\right|}{\Gamma_{nn}}\Delta\theta_i\Delta\theta_j\right)
+    \Gamma_{ij}&\Gamma_{in}\\\Gamma_{nj}&\Gamma_{nn}
+    \end{smallmatrix}\right|}{\Gamma_{nn}}\Delta\theta_i\Delta\theta_j\right)
 \end{align}
 \newpage
 \begin{equation}
@@ -624,14 +636,14 @@ is the matched filtering signal-to-noise ratio of the gravitational wave signal 
     \item ``Till we approach $\frac{G'}{2G}D_L\sim1$\dots{}'' 部分容易引起误会. (讨论完毕)
     \item 立论基于 the parameter estimation accuracy is proportional $1/\det\Gamma$, 然而 $\Gamma$ 的余子式也会变. 这里应该补充 $\Gamma$ 的余子式如何随 $\rho$ 或 $\rho D_L$ 变. 干脆直接算$\Gamma^{-1}$,\begin{equation}
         \Gamma=\begin{bmatrix}
-            \Gamma_{D_LD_L}&\Gamma_{D_L(G'/G)}\\
-            \Gamma_{D_L(G'/G)}&\Gamma_{(G'/G)(G'/G)}
+    \Gamma_{D_LD_L}&\Gamma_{D_L(G'/G)}\\
+    \Gamma_{D_L(G'/G)}&\Gamma_{(G'/G)(G'/G)}
         \end{bmatrix}
     \end{equation}
     \begin{equation}
         \Gamma^{-1}=\frac{\begin{bmatrix}
-            \Gamma_{(G'/G)(G'/G)}&-\Gamma_{D_L(G'/G)}\\
-            -\Gamma_{D_L(G'/G)}&\Gamma_{D_LD_L}
+    \Gamma_{(G'/G)(G'/G)}&-\Gamma_{D_L(G'/G)}\\
+    -\Gamma_{D_L(G'/G)}&\Gamma_{D_LD_L}
         \end{bmatrix}}{\det\Gamma}.
     \end{equation}
     会发现$\Gamma^{-1}_{(G'/G)(G'/G)}$和$G'/G$有关.
