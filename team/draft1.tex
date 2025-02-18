@@ -132,68 +132,172 @@ where the noise-weighted inner product is defined as
 \end{align}
 where the over bar means the complex conjugate. Here we use $\theta_i$ to represent the gravitational waveform parameters.
 
+Based on the waveform (\ref{eq2}), (\ref{eq3}) and noting that $\tilde{h}_0\propto\frac{1}{D_L}$, we have
+\begin{align}
+h(f;G'/G,D_L,\vec{\theta})=
+e^{\frac{1}{2}\left(\frac{G'}{G}\right)D_L}
+e^{-i\frac{\frac{3}{4}\left(\frac{G'}{G}\right)^2 D_L}{4\pi f}}
+\frac{1}{D_L}
+\zeta_0(f;\vec{\theta}),
+\end{align}
+Here we have denoted the parameters other than $G'/G$ and $D_L$ as $\vec{\theta}$, and $\zeta_0\equiv D_Lh_0$. Consequently, we have
+\begin{align}
+&\partial_{D_L}h=\left(\frac{G'}{2G}-\frac{1}{D_L}-i\frac{13}{16\pi f}(\frac{G'}{G})^2\right)h,\\
+&\partial_{G'/G}h=\left(\frac{D_L}{2}-i\frac{13}{8\pi f}\frac{G'}{G}D_L\right)h,\\
+&\partial_{\theta_k}h=\xi_k(f;\vec{\theta})h.
+\end{align}
+
+Accordingly, we have the Fisher information matrix with form
+\begin{align}
+\Gamma_{\mu\nu}&=\frac{e^{\left(\frac{G'}{G}\right)D_L}}{D_L^2}\gamma_{\mu\nu},\label{eq6}\\
+\gamma_{(G'/G)(G'/G)}&=\int_0^\infty\left[D_L^2+4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\right]\frac{
+    \left|\zeta_0\right|^2}{{S_N}}df,\\
+\gamma_{(G'/G)D_L}&=\int_0^\infty\left[-2+\frac{G'}{G}D_L\nonumber\right.\\
+&\left.+ O\left(\left(\frac{G'}{G}\right)^3\right)\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}}df,\\
+\gamma_{(G'/G)\theta_k}&=\int_0^\infty\left[2\Re(\xi_k)D_L\nonumber\right.\\
+&\left.- 4\Im(\xi_k)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}}df,\\
+\gamma_{D_LD_L}&=\int_0^\infty\left[4\frac{1}{D_L^2}-4\frac{G'}{G}\frac{1}{D_L}\nonumber\right.\\
+&\left.+ \left(\frac{G'}{G}\right)^2+O\left(\left(\frac{G'}{G}\right)^3\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df,\\
+\gamma_{D_L\theta_k}&=\int_0^\infty\left[-4\Re(\xi_k)\frac{1}{D_L}+2\Re(\xi_k)\frac{G'}{G}\nonumber\right.\\
+&\left.- 4\Im(\xi_k)\left(\frac{G'}{G}\right)^2\frac{3}{16\pi f}\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df.
+\end{align}
+In the above equations, we have used indexes $\mu$ and $\nu$ to denote both parameter $\frac{G'}{G}$, $D_L$ and others, while we have used $k$ to denote only other parameters. Notations $\Re$ and $\Im$ mean taking the real part and the imaginary part respectively. We present the detail calculation in the Appendix, and the result is that the measurement accuracy
+\begin{align}
+\Delta\frac{G'}{G}\propto\frac{1}{e^{\frac{1}{2}\left(\frac{G'}{G}\right)D_L}|\frac{G'}{G}|}.\label{eq7}
+\end{align}
+Eq.~(\ref{eq2}) shows that the signal-to-noise ratio $\rho^2=(h|h)\propto\frac{e^{\left(\frac{G'}{G}\right)D_L}}{D_L^2}$. Consequently, (\ref{eq7}) becomes
+\begin{align}
+\Delta\frac{G'}{G}\propto\frac{1}{\rho D_L|\frac{G'}{G}|}.\label{eq8}
+\end{align}
+
+Our data analysis result for binary black hole done in the above section tells us that the current measurement accuracy is about $\Delta\frac{G'}{G}\sim10^{-7}$/sec. For standard GR, $G'=0$, which means that the measurement accuracy of $\frac{G'}{G}$ diverges. This is consistent to the fact that the Fisher matrix is singular for standard GR. But for real data, a variety of noise will result in a Gaussian distribution of $\frac{G'}{G}$ with the center deviating from the origin, and therefore the real measurement accuracy of $\frac{G'}{G}$ will not diverge. Considering such real data analysis fact, we can approximate that the mean value $\overline{(\frac{G'}{G})}\propto\Delta\frac{G'}{G}$. Then Eq.~(\ref{eq8}) becomes
+\begin{align}
+\Delta\frac{G'}{G}\propto\frac{1}{\sqrt{\rho D_L}}.
+\end{align}
+The above result means that, in order to make the measurement of the variation of the gravitational constant $\frac{G'}{G}$ reach an accuracy of the order of $10^{-7-n}$/sec $\sim10^{-n}$/yr, we need $\rho D_L$ to increase by $2n$ orders compared to the current state-of-the-art experiment.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-Based on the waveform (\ref{eq2}) and noting that $\tilde{h}_0\propto\frac{1}{D_L}$, we have
-\begin{align}
-&\partial_{D_L}\tilde{h}=\left[\frac{G'}{2G}-\frac{1}{D_L}-i\frac{13}{16\pi f}\left(\frac{G'}{G}\right)^2\right]\tilde{h},\\
-&\partial_{G'/G}\tilde{h}=\left[\frac{D_L}{2}-i\frac{13}{8\pi f}\frac{G'}{G}D_L\right]\tilde{h}.
-\end{align}
-Consequently, we have the Fisher information matrix components
-\begin{align}
-\Gamma_{D_LD_L}&=4\left(\frac{G'}{2G}-\frac{1}{D_L}\right)^2\rho^2+\nonumber\\
-&4\int\left[\frac{13}{16\pi f}\left(\frac{G'}{G}\right)^2\right]^2\frac{|\tilde{h}|^2}{S_N}df,\\
-\Gamma_{D_L(G'/G)}&=2\left(\frac{G'}{2G}-\frac{1}{D_L}\right)\rho^2 D_L+\nonumber\\
-&4\int\left[\frac{13}{16\pi f}\left(\frac{G'}{G}\right)^2\right]\left[\frac{13}{8\pi f}\frac{G'}{G}D_L\right]\frac{|\tilde{h}|^2}{S_N}df,\\
-\Gamma_{(G'/G)(G'/G)}&=\rho^2D_L^2+\nonumber\\
-&4\int\left[\frac{13}{8\pi f}\frac{G'}{G}D_L\right]^2\frac{|\tilde{h}|^2}{S_N}df
-\end{align}
-where
-\begin{align}
-\rho=\sqrt{\int\frac{|\tilde{h}|^2}{S_N}df}
-\end{align}
-is the matched filtering signal-to-noise ratio of the gravitational wave signal buried in the data. Based on the assumption that $\frac{G'}{G}$ is a small quantity, we can find that
-\begin{align}
-\det\Gamma&\propto16\left(\frac{G'}{2G}-\frac{1}{D_L}\right)^2\rho^2\int[\frac{13}{8\pi f}\frac{G'}{G}D_L]^2\frac{|\tilde{h}|^2}{S_N}df\nonumber\\
-&\propto\left(\frac{G'}{G}\right)^2(\frac{G'}{2G}D_L-1)^2\rho^2.
-\end{align}
-
-Our data analysis result for binary black hole done in the above section tells us that current measurement accuracy is about $\frac{G'}{G}\sim10^{-7}$/sec. For this accuracy we have $\frac{G'}{2G}D_L\gg1$ which means
-\begin{align}
-\det\Gamma\propto\left(\frac{G'}{G}\right)^4D_L^2\rho^2.
-\end{align}
-Since the parameter estimation accuracy is proportional to $\frac{1}{\det\Gamma}$, the above result means in order to get the constraint of the variation of the gravitational constant $\frac{G'}{G}$ to order $10^{-7-n}$/sec $\sim10^{-n}$/yr we need $\rho D_L$ improves $n$ orders compared to current detection state. Till we approach $\frac{G'}{2G}D_L\sim1$, we will have
-\begin{align}
-\det\Gamma\propto\left(\frac{G'}{G}\right)^2\rho^2.
-\end{align}
-Then only $\rho$ improvement can improve more the constraint of the variation of the gravitational constant $\frac{G'}{G}$.
-
 If we have gotten the information of $D_L$ independent of the gravitational wave detection, we need only consider Fisher matrix component $\Gamma_{(G'/G)(G'/G)}$ which is about
 \begin{align}
-\Gamma_{(G'/G)(G'/G)}&=D_L^2[\rho^2+4(\frac{G'}{G})^2\int(\frac{13}{8\pi f})^2\frac{|\tilde{h}|^2}{S_N}df]\nonumber\\
+\Gamma_{(G'/G)(G'/G)}&=D_L^2[\rho^2+4(\frac{G'}{G})^2\int(\frac{13}{8\pi f})^2\frac{|h_0|^2}{S_N}df]\nonumber\\
 &\approx D_L^2\rho^2[1+4(\frac{G'}{G})^2(\frac{13}{8\pi f_{\rm GW}})^2],\label{eq5}
 \end{align}
-where $f_{\rm GW}$ is the characteristic frequency of the detected gravitational wave. For LVK data we have $f_{\rm GW}\sim100$Hz. Current accuracy of $\frac{G'}{G}$ solely based on amplitude correction is about $|\frac{G'}{G}| < 10^{-14}$/sec $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}. The second term of (\ref{eq5}), which corresponds to the phase correction of the variation of the gravitational constant, is about $10^{-32}$ which can be safely neglected. This explains why we can not see the improvement of the phase correction in Fig.~\ref{fig1}. Based on current accuracy of $|\frac{G'}{G}| < 10^{-14}$/sec $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}, if only $f_{\rm GW}<10^{-14}$Hz we need to consider the phase correction, otherwise we can safely ignore the phase correction in the gravitational wave data analysis.
+where $f_{\rm GW}$ is the characteristic frequency of the detected gravitational wave. For LVK data we have $f_{\rm GW}\sim100$Hz. Current accuracy of $\frac{G'}{G}$ solely based on amplitude correction is about $|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}. The second term of (\ref{eq5}), which corresponds to the phase correction of the variation of the gravitational constant, is about $10^{-32}$ which can be safely neglected. This explains why we can not see the improvement of the phase correction in Fig.~\ref{fig1}. Based on current accuracy of $|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}, if only $f_{\rm GW}<10^{-14}$Hz we need consider the phase correction, otherwise we can safely ignore the phase correction in the gravitational wave data analysis.
 
 \section{Conclusion and discussion}
 The nature of the gravitational constant is very important to fundamental physics. In standard general relativity theory the gravitational constant is the coupling constant between gravitational field and matters. In stead, the self interaction of gravitational field is independent of the gravitational constant. If the gravitational constant varies, the situation will change. We have investigated the effects of the variation of the gravitational constant on the gravitational waveform before \cite{An2023,SUN2024138350}.
 
-If people take the varying gravitational constant as a pre-fixed field on the spacetime, the variation of the gravitational constant will affect both the amplitude and the phase of the gravitational waveform. The amplitude correction is as big as $O\left(\frac{G'}{G}\right)$ and the phase correction is as big as $O\left(\left(\frac{G'}{G}\right)^2\right)$. Since the gravitational wave detection is more sensitive to the phase than to the amplitude, it is still interesting to investigate the effect of phase correction based on LVK data even the phase correction is second order respect to the variation of $G$. We have done such investigation in the current paper.
+If ones take the varying gravitational constant as a pre-fixed field on the spacetime, the variation of the gravitational constant will affect both the amplitude and the phase of the gravitational waveform. The amplitude correction is as big as $O(\frac{G'}{G})$ and the phase correction is as big as $O((\frac{G'}{G})^2)$. Since the gravitational wave detection is more sensitive to the phase than to the amplitude, it is still interesting to investigate the effect of phase correction based on LVK data even the phase correction is second order respect to the variation of $G$. We have done such investigation in the current paper.
 
-Since the amplitude correction completely degenerates with the gravitational wave source luminosity, the amplitude correction alone can not be used to constrain the variation of the gravitational constant. After we take the phase correction into consideration, such degeneracy is broken. Therefore, we firstly use binary black hole gravitational wave event to constrain the variation of the gravitational constant. We find that the resulted constraint is looser than $\frac{G'}{G}\sim10^{-7}$/yr.
+Because the amplitude correction completely degenerates with the gravitational wave source luminosity, the amplitude correction alone can not be used to constraint the variation of the gravitational constant. After we take the phase correction into consideration, such degeneracy is broken. So we firstly use binary black hole gravitational wave event to constraint the variation of the gravitational constant. We find that the resulted constraint is looser than $\frac{G'}{G}\sim10^{-7}$/yr.
 
 We have also investigated GW170817 which admits electromagnetic counterpart. The information about luminosity is taken as a priori distribution. Then we get roughly the same posterior distribution with and without phase correction. And the resulted constraint of the variation of the gravitational constant is consistent to the result we got in \cite{An2023,SUN2024138350}.
 
-Our analysis of LVK data suggests that the phase correction due to the variation of the gravitational constant can be safely ignored. People can understand this fact is due to the relative low signal-to-noise ratio of the gravitational wave events. Then it is interesting to ask when should we take the phase correction into consideration. We use Fisher information matrix analysis to answer this question. We find that we need wait $\rho D_L$ improves $n$ orders compared to current detection state then we can use phase correction to get constraint $10^{-n}$/yr, if no extra information about luminosity is available. For events the luminosity is known based on such as electromagnetic counterparts, the phase correction can almost always ignorable.
+Our analysis of LVK data suggests that the phase correction due to the variation of the gravitational constant can be safely ignored. Ones can understand this fact is due to the relative low signal-to-noise ratio of the gravitational wave events. Then it is interesting to ask when should we take the phase correction into consideration. We use Fisher information matrix analysis to answer this question. We find that we need wait $D_L\rho$ improves $n$ orders compared to current detection state then we can use phase correction to get constraint $10^{-n}$/yr, if no extra information about luminosity is available. For events the luminosity is known based on such as electromagnetic counterparts, the phase correction can almost always ignorable.
 
 A final caution is that the conclusions presented in this paper rest on the assumption that the varying gravitational constant is a pre-fixed field on spacetime. If other viewpoint about effective gravitational constant is taken, say \cite{PhysRevD.81.064018,WANG2022137416}, the effect of the varying gravitational constant during the gravitation wave generation stage is important. Then constraint result based on LVK data will change.
 
 \section*{Acknowledgments}
 %|--------------------------------------------------------------------|
-This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of LIGO Laboratory, the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. LIGO Laboratory and Advanced LIGO are funded by the United States National Science Foundation (NSF) as well as the Science and Technology Facilities Council (STFC) of the United Kingdom, the Max-Planck-Therefore,ciety (MPS), and the State of Niedersachsen/Germany for support of the construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for Advanced LIGO was provided by the Australian Research Council. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale di Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain. KAGRA is supported by Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan Therefore,ciety for the Promotion of Science (JSPS) in Japan; National Research Foundation (NRF) and Ministry of Science and ICT (MSIT) in Korea; Academia Sinica (AS) and National Science and Technology Council (NSTC) in Taiwan.
+This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of LIGO Laboratory, the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. LIGO Laboratory and Advanced LIGO are funded by the United States National Science Foundation (NSF) as well as the Science and Technology Facilities Council (STFC) of the United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany for support of the construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for Advanced LIGO was provided by the Australian Research Council. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale di Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain. KAGRA is supported by Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan Society for the Promotion of Science (JSPS) in Japan; National Research Foundation (NRF) and Ministry of Science and ICT (MSIT) in Korea; Academia Sinica (AS) and National Science and Technology Council (NSTC) in Taiwan.
 
-This work was supported in part by the National Key Research and Development Program of China Grant No. 2021YFC2203001 and in part by the NSFC (No.~12475046, No.~12375046, No.~12021003 and No.~12005016). B. Sun is supported by Beijing University of Agriculture (QJKC-2023032). Z. Cao was supported by ``the Fundamental Research Funds for the Central Universities''.
+This work was supported in part by the National Key Research and Development Program of China Grant No. 2021YFC2203001 and in part by the NSFC (No.~12475046, No.~12375046, No.~12021003 and No.~12005016). B. Sun is supported by Beijing University of Agriculture (QJKC-2023032). Z. Cao was supported by ``the Fundamental Research Funds for the Central Universities".
 %|--------------------------------------------------------------------|
-\bibliography{refs}
 
+\appendix
+\section{Inverse of the Fisher information matrix (\ref{eq6})}
+
+In this appendix we calculate the inverse of the Fisher information matrix (\ref{eq6}). For a blocked matrix
+\begin{align}
+\gamma=\left[\begin{matrix}
+    A&B\\C&D
+\end{matrix}\right],
+\end{align}
+where $A$ and $D$ are $m\times m$ and $n\times n$ matrices. If $D$ is invertible we have the inverse of $M$ as
+\begin{align}
+\gamma^{-1}&=\left[\begin{matrix}
+    E&F\\G&H
+\end{matrix}\right],\\
+    E&=(A-BD^{-1}C)^{-1},\label{a3}\\ 
+    F&=-(A-BD^{-1}C)^{-1}BD^{-1},\\
+    G&=-D^{-1}C(A-BD^{-1}C)^{-1},\\
+    H&=D^{-1}+D^{-1}C(A-BD^{-1}C)^{-1}BD^{-1}.
+\end{align}
+
+We let $A$ to denote the $G'/G$ and $D_L$ $2\times2$ part. And more we denote $\Theta_1=G'/G$, $\Theta_2=D_L$, then according to (\ref{a3}), we have
+\begin{align}
+(E^{-1})_{ij}=\gamma_{\Theta_i\Theta_j}+\sum_{k,l}(D^{-1})_{kl}\gamma_{\Theta_i\theta_k}\gamma_{\Theta_j\theta_l},
+\end{align}
+Here we have used indexes $i,j=1,2$ to denote parameters $\frac{G'}{G}$, $D_L$ and $k$ and $l$ to denote other parameters.
+
+We use superscript $(0)$, $(1)$ and $(2)$ to denote $O\left(1\right)$ part, $O\left(\frac{G'}{G}\right)$ part and $O\left(\left(\frac{G'}{G}\right)^2\right)$ part respectively,
+\begin{align}
+    (E^{-1})_{ij}^{(0)}&=\gamma_{\Theta_i\Theta_j}^{(0)}+\sum_{k,l}(D^{-1})_{kl}\gamma_{\Theta_i\theta_k}^{(0)}\gamma_{\Theta_j\theta_l}^{(0)},\\
+    (E^{-1})_{ij}^{(1)}&=\gamma_{\Theta_i\Theta_j}^{(1)}+\sum_{k,l}(D^{-1})_{kl}\times\nonumber\\
+    &\left(\gamma_{\Theta_i\theta_k}^{(0)}\gamma_{\Theta_j\theta_l}^{(1)}+\gamma_{\Theta_i\theta_k}^{(1)}\gamma_{\Theta_j\theta_l}^{(0)}\right),\\
+    (E^{-1})_{ij}^{(2)}&=\gamma_{\Theta_i\Theta_j}^{(2)}+\sum_{k,l}(D^{-1})_{kl}\left(\gamma_{\Theta_i\theta_k}^{(0)}\gamma_{\Theta_j\theta_l}^{(2)}+\right.\nonumber\\
+    &\left.\gamma_{\Theta_i\theta_k}^{(1)}\gamma_{\Theta_j\theta_l}^{(1)}+\gamma_{\Theta_i\theta_k}^{(2)}\gamma_{\Theta_j\theta_l}^{(0)}\right),\\
+    \left|E^{-1}\right|^{(1)}&=(E^{-1})_{11}^{(0)}(E^{-1})_{22}^{(1)}+(E^{-1})_{11}^{(1)}(E^{-1})_{22}^{(0)}\nonumber\\
+    &-2(E^{-1})_{12}^{(0)}(E^{-1})_{12}^{(1)},\\
+    \left|E^{-1}\right|^{(0)}&=(E^{-1})_{11}^{(0)}(E^{-1})_{22}^{(0)}-{(E^{-1})_{12}^{(0)}}^2,\\
+    \left|E^{-1}\right|^{(2)}&=(E^{-1})_{11}^{(0)}(E^{-1})_{22}^{(2)}+(E^{-1})_{11}^{(1)}(E^{-1})_{22}^{(1)}\nonumber\\
+    &+(E^{-1})_{11}^{(2)}(E^{-1})_{22}^{(0)}-2(E^{-1})_{12}^{(0)}(E^{-1})_{12}^{(2)}\nonumber\\
+    &-{(E^{-1})_{12}^{(1)}}^{2},\\
+    (E^{-1})^{(0)}&=(E^{-1})_{11}^{(0)}
+    \begin{bmatrix}
+    1&-\frac{2}{D_L^2}\\
+    -\frac{2}{D_L^2}&\frac{4}{D_L^4}\\
+    \end{bmatrix},\\
+    (E^{-1})_{11}^{(0)}&=D_L^2\left(\int_0^\infty\frac{\left|\zeta_0\right|^2}{{S_N}}df+\sum_{i,j}(D^{-1})_{ij}\times\right.\nonumber\\
+    &\left.\int_0^\infty[2\Re(\xi_i)]\frac{\left|\zeta_0\right|^2}{{S_N}}df\int_0^\infty[2\Re(\xi_j)]\frac{\left|\zeta_0\right|^2}{{S_N}}df\right),\\
+        (E^{-1})^{(1)}&=(E^{-1})_{11}^{(0)}
+    \begin{bmatrix}
+        0&\frac{G'}{G}\frac{1}{D_L}\\
+        \frac{G'}{G}\frac{1}{D_L}&-4\frac{G'}{G}\frac{1}{D_L^3}
+    \end{bmatrix}\nonumber\\
+    &+(E^{-1})_{11}^{(1)}
+    \begin{bmatrix}
+        1&-\frac{1}{D_L^2}\\
+        -\frac{1}{D_L^2}&0
+    \end{bmatrix},\\
+    (E^{-1})_{11}^{(1)}&=2\frac{G'}{G}D_L^2\sum_{i,j}(D^{-1})_{ij}\int_0^\infty[2\Re(\xi_i)]\frac{
+        \left|\zeta_0\right|^2}{{S_N}}df\times\nonumber\\
+        &\int_0^\infty[-4\Im(\xi_j)\frac{3}{8\pi f}]\frac{
+    \left|\zeta_0\right|^2}{{S_N}}df  ,\\
+        (E^{-1})^{(2)}&=(E^{-1})_{11}^{(0)}
+    \begin{bmatrix}
+        0&0\\
+        0&(\frac{G'}{G})^2\frac{1}{D_L^2}
+    \end{bmatrix}\nonumber\\
+    &+(E^{-1})_{11}^{(1)}
+    \begin{bmatrix}
+        0&\frac{3}{4}\frac{G'}{G}\frac{1}{D_L}\\
+        \frac{3}{4}\frac{G'}{G}\frac{1}{D_L}&-\frac{G'}{G}\frac{1}{D_L^3}
+    \end{bmatrix}\nonumber\\
+    &+(E^{-1})_{11}^{(2)}
+    \begin{bmatrix}
+        1&0\\
+        0&0
+    \end{bmatrix}  ,\\
+    (E^{-1})_{11}^{(2)}&=(\frac{G'}{G})^2D_L^2\left[\int_0^\infty[4(\frac{3}{8\pi f})^2]\frac{
+    \left|\zeta_0\right|^2}{{S_N}}df\right.\nonumber\\
+    &+\sum_{i,j}(D^{-1})_{ij}\int_0^\infty[-4\Im(\xi_i)\frac{3}{8\pi f}]\frac{
+    \left|\zeta_0\right|^2}{{S_N}}df\times\nonumber\\
+    &\left.\int_0^\infty[-4\Im(\xi_j)\frac{3}{8\pi f}]\frac{
+    \left|\zeta_0\right|^2}{{S_N}}df\right],\\
+    \left|E^{-1}\right|^{(0)}&=0,\\
+    \left|E^{-1}\right|^{(1)}&=0,\\
+    \left|E^{-1}\right|^{(2)}&=\frac{1}{D_L^4}[4(E^{-1})_{11}^{(0)}(E^{-1})_{11}^{(2)}-{(E^{-1})_{11}^{(1)}}^2]\\
+    &\propto(\frac{G'}{G})^2,\\
+    (E^{-1})_{22}^{(0)}&\propto\frac{1}{D_L^2}.
+\end{align}
+According to (\ref{eq6}), $(\Delta\frac{G'}{G})^2=(\Gamma^{-1})_{11}=\frac{D_L^2}{e^{\left(\frac{G'}{G}\right)D_L}}(\gamma^{-1})_{11}$, and $(\gamma^{-1})_{11}=E_{11}=\frac{(E^{-1})_{22}}{\left|E^{-1}\right|}$, therefore
+\begin{equation}
+    (\Delta\frac{G'}{G})^2\propto\frac{1}{e^{\left(\frac{G'}{G}\right)D_L}(\frac{G'}{G})^2}.
+\end{equation}
+
+\bibliography{refs}
 
 \end{document}
