@@ -176,6 +176,7 @@ Use superscript $(0)$, $(1)$ and $(2)$ to denote $O\left(1\right)$ part, $O\left
     \sigma^2_{G'/G}\propto\frac{1}{\rho^2(\frac{G'}{G})^2D_L^2}
 \end{equation}
 \subsection{$D_L$ is known}
+\subsubsection{方法1}
 \begin{equation}
     \Gamma=\begin{bmatrix}
         \Gamma_{(G'/G)(G'/G)}&\Gamma_{(G'/G)\theta_j}\\
@@ -194,4 +195,50 @@ Use superscript $(0)$, $(1)$ and $(2)$ to denote $O\left(1\right)$ part, $O\left
 \begin{equation}
     \sigma^2_{G'/G}=\frac{1}{\Gamma_{(G'/G)(G'/G)}-\sum_{i,j}(D^{-1})_{ij}\Gamma_{(G'/G)\theta_i}\Gamma_{(G'/G)\theta_j}}
 \end{equation}
+\begin{equation}
+    \Gamma_{\theta_i\theta_j}=\frac{e^{\left(\frac{G'}{G}\right)D_L}}{D_L^2}\gamma_{\theta_i\theta_j}
+\end{equation}
+\begin{equation}
+    \gamma_{(G'/G)(G'/G)}=D_L^2\int_0^\infty\left[1+4\left(\frac{G'}{G}\frac{3}{8\pi f}\right)^2\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df
+\end{equation}
+\begin{equation}
+    \gamma_{(G'/G)\theta_j}=D_L\int_0^\infty\left[2\Re(\xi_j)-4\Im(\xi_j)\left(\frac{G'}{G}\frac{3}{8\pi f}\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df
+\end{equation}
+\begin{equation}
+    \sigma^2_{G'/G}=\frac{1}{e^{\left(\frac{G'}{G}\right)D_L}\left[\int_0^\infty\left[1+4\left(\frac{G'}{G}\frac{3}{8\pi f}\right)^2\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df-\sum_{i,j}(D^{-1})_{ij}\int_0^\infty\left[2\Re(\xi_i)-4\Im(\xi_i)\left(\frac{G'}{G}\frac{3}{8\pi f}\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df\int_0^\infty\left[2\Re(\xi_j)-4\Im(\xi_j)\left(\frac{G'}{G}\frac{3}{8\pi f}\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df\right]}
+\end{equation}
+把$\left(\frac{G'}{G}\frac{3}{8\pi f}\right)$近似成$\left(\frac{G'}{G}\frac{3}{8\pi f_{\text{GW}}}\right)$, $\left(\frac{G'}{G}\frac{3}{8\pi f_{\text{GW}}}\right)\ll1$则可忽略.
+\subsubsection{方法2}
+\begin{equation}
+    \Gamma=\begin{bmatrix}
+        \Gamma_{(G'/G)(G'/G)}&\Gamma_{(G'/G)\theta_j}\\
+        \Gamma_{\theta_i(G'/G)}&\Gamma_{\theta_i\theta_j}
+    \end{bmatrix}
+\end{equation}
+\begin{equation}
+    \Gamma=\begin{bmatrix}
+        \Gamma_{(G'/G)(G'/G)}&x^{\text{T}}\\
+        x&D
+    \end{bmatrix}
+\end{equation}
+\begin{equation}
+    \sigma^2_{G'/G}=\frac{\det D}{\det \Gamma}
+\end{equation}
+只需考虑$\det \Gamma$,
+\begin{equation}
+    \Gamma_{\theta_i\theta_j}=\frac{e^{\left(\frac{G'}{G}\right)D_L}}{D_L^2}\gamma_{\theta_i\theta_j}
+\end{equation}
+\begin{equation}
+    \gamma_{(G'/G)(G'/G)}=D_L^2\int_0^\infty\left[1+4\left(\frac{G'}{G}\frac{3}{8\pi f}\right)^2\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df
+\end{equation}
+\begin{equation}
+    \gamma_{(G'/G)\theta_j}=D_L\int_0^\infty\left[2\Re(\xi_j)-4\Im(\xi_j)\left(\frac{G'}{G}\frac{3}{8\pi f}\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df
+\end{equation}
+\begin{equation}
+    \det \Gamma=e^{\left(\frac{G'}{G}\right)D_L}\begin{vmatrix}
+        \int_0^\infty\left[1+4\left(\frac{G'}{G}\frac{3}{8\pi f}\right)^2\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df&\int_0^\infty\left[2\Re(\xi_j)-4\Im(\xi_j)\left(\frac{G'}{G}\frac{3}{8\pi f}\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df\\
+        \int_0^\infty\left[2\Re(\xi_i)-4\Im(\xi_i)\left(\frac{G'}{G}\frac{3}{8\pi f}\right)\right]\frac{\left|\zeta_0\right|^2}{{S_N}}df&D_{ij}
+    \end{vmatrix}
+\end{equation}
+把$\left(\frac{G'}{G}\frac{3}{8\pi f}\right)$近似成$\left(\frac{G'}{G}\frac{3}{8\pi f_{\text{GW}}}\right)$, $\left(\frac{G'}{G}\frac{3}{8\pi f_{\text{GW}}}\right)\ll1$则可忽略.
 \end{document}
