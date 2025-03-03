@@ -179,12 +179,28 @@ Our data analysis result for binary black hole done in the above section tells u
 The above result means that, in order to make the measurement of the variation of the gravitational constant $\frac{G'}{G}$ reach an accuracy of the order of $10^{-7-n}$/sec $\sim10^{-n}$/yr, we need $\rho D_L$ to increase by $2n$ orders compared to the current state-of-the-art experiment.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-If we have gotten the information of $D_L$ independent of the gravitational wave detection, we need only consider Fisher matrix component $\Gamma_{(G'/G)(G'/G)}$ which is about
+If we have gotten the information of $D_L$ by methods which are independent of the gravitational wave detection, according to Eq.~(\ref{a3}) in the Appendix, we have
 \begin{align}
-\Gamma_{(G'/G)(G'/G)}&=D_L^2[\rho^2+4(\frac{G'}{G})^2\int(\frac{13}{8\pi f})^2\frac{|h_0|^2}{S_N}df]\nonumber\\
-&\approx D_L^2\rho^2[1+4(\frac{G'}{G})^2(\frac{13}{8\pi f_{\rm GW}})^2],\label{eq5}
+    1/\sigma^2_{G'/G}&=\frac{e^{\left(\frac{G'}{G}\right)D_L}}{D_L^2}\left[\gamma_{(G'/G)(G'/G)}-\nonumber\right.\\
+    &\left.\sum_{i,j}(D^{-1})_{ij}\gamma_{(G'/G)\theta_i}\gamma_{(G'/G)\theta_j}\right].\label{1/sigma_dlnG}
 \end{align}
-where $f_{\rm GW}$ is the characteristic frequency of the detected gravitational wave. For LVK data we have $f_{\rm GW}\sim100$Hz. Current accuracy of $\frac{G'}{G}$ solely based on amplitude correction is about $|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}. The second term of (\ref{eq5}), which corresponds to the phase correction of the variation of the gravitational constant, is about $10^{-32}$ which can be safely neglected. This explains why we can not see the improvement of the phase correction in Fig.~\ref{fig1}. Based on current accuracy of $|\frac{G'}{G}| < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}, if only $f_{\rm GW}<10^{-14}$Hz we need consider the phase correction, otherwise we can safely ignore the phase correction in the gravitational wave data analysis.
+In Eq.~(\ref{1/sigma_dlnG}), $D_{ij}=\gamma_{ij}$ and 
+\begin{align}
+    \gamma_{(G'/G)(G'/G)}&=\int_0^\infty\left[D_L^2+4\left(\frac{G'}{G}D_L\frac{3}{8\pi f}\right)^2\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}}df,\\
+        &\approx\int_0^\infty D_L^2\left[1+4\left(\frac{G'}{G}\frac{3}{8\pi f_{\rm GW}}\right)^2\right]\frac{
+            \left|\zeta_0\right|^2}{{S_N}}df,\label{eq5.1}
+\end{align}
+\begin{align}
+    \gamma_{(G'/G)\theta_k}&=\int_0^\infty\left[2\Re(\xi_k)D_L\nonumber\right.\\
+&\left.- 4\Im(\xi_k)\frac{G'}{G}D_L\frac{3}{8\pi f}\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}}df,\\
+        &\approx\int_0^\infty D_L\left[2\Re(\xi_k)\nonumber\right.\\
+&\left.- 4\Im(\xi_k)\left(\frac{G'}{G}\frac{3}{8\pi f_{\rm GW}}\right)\right]\frac{
+        \left|\zeta_0\right|^2}{{S_N}}df,\label{eq5.2}
+\end{align}
+where $f_{\rm GW}$ is the characteristic frequency of the detected gravitational wave. For LVK data we have $f_{\rm GW}\sim100$Hz. Current measurement accuracy of $\frac{G'}{G}$, which is solely based on the amplitude correction, is about $\Delta\frac{G'}{G} < 10^{-14}$/s $\sim10^{-7}$/yr \cite{An2023,SUN2024138350}. Therefore, $\frac{G'}{G}\frac{3}{8\pi f_{\rm GW}}$, which is about $10^{-17}$, in Eq.~(\ref{eq5.1}) and Eq.~(\ref{eq5.2}) can be safely neglected. This can explain why we cannot see the improvement by the phase correction in Fig.~\ref{fig1}. Based on current measurement accuracy $\Delta\frac{G'}{G}$ $\sim10^{-7}$/yr, only if $f_{\rm GW}<10^{-16}$Hz do we need to consider the phase correction; otherwise we can safely ignore the phase correction in the gravitational wave data analysis.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Conclusion and discussion}
 The nature of the gravitational constant is very important to fundamental physics. In standard general relativity theory the gravitational constant is the coupling constant between gravitational field and matters. In stead, the self interaction of gravitational field is independent of the gravitational constant. If the gravitational constant varies, the situation will change. We have investigated the effects of the variation of the gravitational constant on the gravitational waveform before \cite{An2023,SUN2024138350}.
@@ -226,7 +242,7 @@ where $A$ and $D$ are $m\times m$ and $n\times n$ matrices. If $D$ is invertible
     H&=D^{-1}+D^{-1}C(A-BD^{-1}C)^{-1}BD^{-1}.
 \end{align}
 
-We let $A$ to denote the $G'/G$ and $D_L$ $2\times2$ part. And more we denote $\Theta_1=G'/G$, $\Theta_2=D_L$, then according to (\ref{a3}), we have
+We let $A$ to denote the $G'/G$ and $D_L$ $2\times2$ part. And more we denote $\Theta_1=G'/G$, $\Theta_2=D_L$, then according to Eq.~(\ref{a3}), we have
 \begin{align}
 (E^{-1})_{ij}=\gamma_{\Theta_i\Theta_j}+\sum_{k,l}(D^{-1})_{kl}\gamma_{\Theta_i\theta_k}\gamma_{\Theta_j\theta_l},
 \end{align}
