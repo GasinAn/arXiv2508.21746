@@ -35,6 +35,7 @@ for spin_prior in ('high', 'low'):
     def hist_dlnG(fname):
         result = bilby.read_in_result(fname)
         dlnG = (result.posterior['dlnG'].to_numpy()*(1/s)).to(1/yr).value
+        print(fname, dlnG.mean())
         plt.hist(dlnG, bins='auto', density=True, histtype='step')
         print(az.hdi(dlnG, hdi_prob=0.9))
 
@@ -43,13 +44,14 @@ for spin_prior in ('high', 'low'):
 
     plt.title(f'GW170817, "{spin_prior} spin" prior')
     plt.xlabel("$G'/G$ [1/yr]")
-    num = 0
+    num = 1
+    ext = 'png'
     match num:
         case 0:
             plt.legend(("with phase modification",
                         "without phase modification"))
             # plt.show()
-            plt.savefig(f'{spin_prior}_spin.png', dpi=800)
+            plt.savefig(f'{spin_prior}_spin.{ext}', dpi=800)
         case 1:
             g, p_g = get_previous_result()
             plt.plot(g, p_g)
@@ -58,5 +60,5 @@ for spin_prior in ('high', 'low'):
                         "previous result"))
             plt.xlim((-0.75e-8, +1.5e-8))
             # plt.show()
-            plt.savefig(f'{spin_prior}_spin.1.png', dpi=800)
+            plt.savefig(f'{spin_prior}_spin.1.{ext}', dpi=800)
     plt.clf()
